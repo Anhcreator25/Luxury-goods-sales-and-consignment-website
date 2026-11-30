@@ -1,8 +1,8 @@
 import pool from '../config/db.js';
 
-/**
- * 1. Create a new offer
- */
+
+ // Create a new offer
+
 export const createOfferService = async ({ buyerId, listingId, offeredPrice, buyerNote }) => {
   // Validate listing exists and is active
   const [listings] = await pool.query(
@@ -50,9 +50,9 @@ export const createOfferService = async ({ buyerId, listingId, offeredPrice, buy
   };
 };
 
-/**
- * 2. Get offers received by the seller for their listings
- */
+
+ // Get offers received by the seller for their listings
+ 
 export const getReceivedOffersService = async (sellerId) => {
   const query = `
     SELECT 
@@ -70,9 +70,9 @@ export const getReceivedOffersService = async (sellerId) => {
   return rows;
 };
 
-/**
- * 3. Get offers sent by the buyer
- */
+
+ // Get offers sent by the buyer
+
 export const getSentOffersService = async (buyerId) => {
   const query = `
     SELECT 
@@ -90,9 +90,9 @@ export const getSentOffersService = async (buyerId) => {
   return rows;
 };
 
-/**
- * 4. Seller responds to an offer (accept / reject)
- */
+
+ // Seller responds to an offer (accept / reject)
+ 
 export const respondOfferService = async ({ offerId, sellerId, action }) => {
   const normalizedAction = String(action).toLowerCase();
   if (!['accepted', 'rejected'].includes(normalizedAction)) {

@@ -116,17 +116,17 @@ export default function AdminSidebar({
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center transition-all duration-200 group relative ${
+                className={`w-full flex items-center rounded-lg transition-all duration-200 group relative cursor-pointer ${
                   isCollapsed ? 'justify-center p-3' : 'px-3.5 py-3 justify-between'
                 } ${
                   active
-                    ? 'bg-[#111111] text-white shadow-sm'
-                    : 'text-[#444444] hover:bg-[#F7F7F6] hover:text-[#111111]'
+                    ? 'bg-[#111111] text-white shadow-sm border-l-2 border-[#C5A059]'
+                    : 'text-[#444444] hover:bg-[#FAF7F0] hover:text-[#111111]'
                 }`}
                 title={isCollapsed ? item.label : undefined}
               >
                 <div className="flex items-center gap-3">
-                  <span className={`${active ? 'text-white' : 'text-[#666666] group-hover:text-[#111111]'}`}>
+                  <span className={`${active ? 'text-[#C5A059]' : 'text-[#666666] group-hover:text-[#111111]'}`}>
                     {item.icon}
                   </span>
                   {!isCollapsed && (

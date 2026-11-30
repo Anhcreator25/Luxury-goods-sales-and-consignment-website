@@ -112,7 +112,7 @@ const RevenueChartFilters = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex items-center border border-[#E5E5E3] p-0.5 bg-[#FBFBFA]">
+        <div className="flex items-center rounded-lg border border-[#D4D4D0] p-0.5 bg-[#FBFBFA]">
           {[
             { id: '7days', label: '7 Ngày' },
             { id: '30days', label: '30 Ngày' },
@@ -122,7 +122,7 @@ const RevenueChartFilters = ({
             <button
               key={p.id}
               onClick={() => onSelectPreset(p.id)}
-              className={`text-[10px] font-mono uppercase tracking-wider px-3 py-1 transition-colors ${
+              className={`text-[10px] font-mono uppercase tracking-wider px-3 py-1 rounded-md transition-colors cursor-pointer ${
                 rangePreset === p.id
                   ? 'bg-[#111111] text-white font-semibold'
                   : 'text-[#666666] hover:text-[#111111]'
@@ -133,10 +133,10 @@ const RevenueChartFilters = ({
           ))}
         </div>
 
-        <div className="flex items-center border border-[#E5E5E3] p-0.5 bg-[#FBFBFA]">
+        <div className="flex items-center rounded-lg border border-[#D4D4D0] p-0.5 bg-[#FBFBFA]">
           <button
             onClick={() => setChartType('area')}
-            className={`p-1.5 transition-colors ${
+            className={`p-1.5 rounded-md transition-colors cursor-pointer ${
               chartType === 'area' ? 'bg-[#111111] text-white' : 'text-[#888888] hover:text-[#111111]'
             }`}
             title="Biểu đồ Vùng (Area Chart)"
@@ -147,7 +147,7 @@ const RevenueChartFilters = ({
           </button>
           <button
             onClick={() => setChartType('bar')}
-            className={`p-1.5 transition-colors ${
+            className={`p-1.5 rounded-md transition-colors cursor-pointer ${
               chartType === 'bar' ? 'bg-[#111111] text-white' : 'text-[#888888] hover:text-[#111111]'
             }`}
             title="Biểu đồ Cột (Bar Chart)"

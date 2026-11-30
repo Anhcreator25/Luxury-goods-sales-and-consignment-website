@@ -242,9 +242,12 @@ export default function ProductDetailPage() {
                   }
                   setIsOfferModalOpen(true)
                 }}
-                className="w-full py-2.5 bg-[#FAF9F7] hover:bg-[#F3EFE6] border border-[#111111] text-[#111111] text-[11px] font-mono uppercase tracking-[0.18em] rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 bg-[#FAF7F0] hover:bg-[#F3EBD8] border border-[#C5A059] text-[#7A5C1E] text-[11px] font-mono uppercase tracking-[0.18em] rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer font-medium"
               >
-                <span>🏷️</span>
+                <svg className="w-3.5 h-3.5 text-[#B08D44]" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 6h.008v.008H6V6z" />
+                </svg>
                 <span>Thương lượng giá</span>
               </button>
 

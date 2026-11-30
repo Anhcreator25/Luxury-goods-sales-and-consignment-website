@@ -54,9 +54,10 @@ export default function AdminUsersTab() {
     <div className="space-y-6 font-sans">
       {/* Overview Metric Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-[#E5E5E3] p-4">
-          <p className="text-[11px] font-mono uppercase tracking-wider text-[#777777] mb-1">
-            Tổng Thành Viên Sàn
+        <div className="bg-white rounded-xl border border-[#D4D4D0] border-t-2 border-t-[#C5A059] p-4 shadow-[0_2px_10px_rgba(17,17,17,0.03)]">
+          <p className="text-[11px] font-mono uppercase tracking-wider text-[#555555] mb-1.5 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
+            <span>Tổng Thành Viên Sàn</span>
           </p>
           <p className="text-2xl font-bold text-[#111111] leading-none">
             {pagination.total}
@@ -64,9 +65,10 @@ export default function AdminUsersTab() {
           <p className="text-[11px] text-[#888888] mt-1.5">Tài khoản đã đăng ký</p>
         </div>
 
-        <div className="bg-white border border-[#E5E5E3] p-4">
-          <p className="text-[11px] font-mono uppercase tracking-wider text-[#777777] mb-1">
-            Người Bán (Sellers)
+        <div className="bg-white rounded-xl border border-[#D4D4D0] border-t-2 border-t-[#1E7E34] p-4 shadow-[0_2px_10px_rgba(17,17,17,0.03)]">
+          <p className="text-[11px] font-mono uppercase tracking-wider text-[#555555] mb-1.5 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1E7E34]" />
+            <span>Người Bán</span>
           </p>
           <p className="text-2xl font-bold text-[#111111] leading-none">
             {sellerCount} <span className="text-xs font-normal text-[#888888]">(trang này)</span>
@@ -74,9 +76,10 @@ export default function AdminUsersTab() {
           <p className="text-[11px] text-[#888888] mt-1.5">Đã đăng ít nhất 1 sản phẩm</p>
         </div>
 
-        <div className="bg-white border border-[#E5E5E3] p-4">
-          <p className="text-[11px] font-mono uppercase tracking-wider text-[#777777] mb-1">
-            Người Mua Thuần Túy
+        <div className="bg-white rounded-xl border border-[#D4D4D0] border-t-2 border-t-[#334155] p-4 shadow-[0_2px_10px_rgba(17,17,17,0.03)]">
+          <p className="text-[11px] font-mono uppercase tracking-wider text-[#555555] mb-1.5 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#334155]" />
+            <span>Người Mua</span>
           </p>
           <p className="text-2xl font-bold text-[#111111] leading-none">
             {buyerOnlyCount} <span className="text-xs font-normal text-[#888888]">(trang này)</span>
@@ -86,7 +89,7 @@ export default function AdminUsersTab() {
       </div>
 
       {/* Main Container */}
-      <div className="bg-white border border-[#E5E5E3]">
+      <div className="bg-white rounded-xl border border-[#D4D4D0] overflow-hidden shadow-[0_2px_12px_rgba(17,17,17,0.04)]">
         {/* Controls Bar: Search & Role Filter Tabs */}
         <div className="px-6 py-4 border-b border-[#E5E5E3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="text-xs font-mono uppercase tracking-wider text-[#111111]">
@@ -103,7 +106,7 @@ export default function AdminUsersTab() {
                   setSearch(e.target.value)
                   setPage(1)
                 }}
-                className="w-full sm:w-60 text-xs px-3 py-1.5 bg-[#FBFBFA] border border-[#E5E5E3] focus:border-[#111111] focus:outline-none transition-colors"
+                className="w-full sm:w-60 text-xs px-3 py-1.5 rounded-lg bg-[#FBFBFA] border border-[#D4D4D0] focus:border-[#111111] focus:outline-none transition-colors"
               />
               {search && (
                 <button
@@ -132,7 +135,7 @@ export default function AdminUsersTab() {
                     setRoleFilter(tab.id)
                     setPage(1)
                   }}
-                  className={`text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 transition-colors border cursor-pointer ${
+                  className={`text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded-lg transition-colors border cursor-pointer ${
                     roleFilter === tab.id
                       ? 'bg-[#111111] text-white border-[#111111]'
                       : 'bg-[#FBFBFA] text-[#666666] border-[#E5E5E3] hover:text-[#111111]'
@@ -222,7 +225,7 @@ export default function AdminUsersTab() {
                           </span>
                           {isSeller && (
                             <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 bg-[#FFF8E6] text-[#856404] border border-[#FFE8A1]">
-                              ⭐ Người Bán (Seller)
+                               Người Bán 
                             </span>
                           )}
                         </div>

@@ -71,7 +71,7 @@ function ProductImageFrame({ product, emptyImageText }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
       {discountPercent > 0 && (
-        <div className="absolute top-3 left-3 bg-[#111111] text-white text-[11px] font-mono font-semibold uppercase tracking-[0.15em] px-2.5 py-1 rounded-md shadow-sm">
+        <div className="absolute top-3 left-3 bg-[#9A2222] text-white text-[11px] font-mono font-semibold uppercase tracking-[0.15em] px-2.5 py-1 rounded-md shadow-sm">
           -{discountPercent}%
         </div>
       )}
@@ -88,7 +88,7 @@ function ProductImageFrame({ product, emptyImageText }) {
       )}
 
       <div className="absolute inset-x-3 bottom-3 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
-        <div className="w-full py-2.5 bg-white/95 backdrop-blur-md border border-[#EAEAE8] text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] text-[10px] font-mono uppercase tracking-[0.2em] text-center rounded-lg transition-colors duration-300 shadow-sm">
+        <div className="w-full py-2.5 bg-white/95 backdrop-blur-md border border-[#EAEAE8] text-[#111111] hover:bg-[#111111] hover:text-[#F5E6C8] hover:border-[#C5A059] text-[10px] font-mono uppercase tracking-[0.2em] text-center rounded-lg transition-colors duration-300 shadow-sm">
           Xem Chi Tiết
         </div>
       </div>

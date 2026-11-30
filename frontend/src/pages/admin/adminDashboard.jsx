@@ -201,7 +201,7 @@ export default function AdminDashboard() {
               {activeTab === 'overview' && 'Bảng Điều Khiển Tổng Quan'}
               {activeTab === 'listings' && 'Thẩm Định Tin Ký Gửi'}
               {activeTab === 'users' && 'Quản Lý Tài Khoản Khách Hàng'}
-              {activeTab === 'escrow' && 'Sổ Cái Ký Quỹ & Giải Ngân'}
+              {activeTab === 'escrow' && 'Sổ Ký Quỹ - Giải Ngân'}
             </h1>
           </div>
 

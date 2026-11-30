@@ -37,7 +37,7 @@ export default function AdminDisburseModal({ payout, onClose, onConfirm, submitt
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
       <div 
-        className="bg-[#FBFBFA] w-full max-w-lg p-6 space-y-5 border border-[#E5E5E3] font-sans"
+        className="bg-[#FBFBFA] rounded-2xl w-full max-w-lg p-6 space-y-5 border border-[#D4D4D0] shadow-2xl font-sans"
         onClick={e => e.stopPropagation()}
       >
         {/* Modal header */}
@@ -52,7 +52,7 @@ export default function AdminDisburseModal({ payout, onClose, onConfirm, submitt
         </div>
 
         {/* QR & Banking summary */}
-        <div className="bg-white border border-[#E5E5E3] p-4 text-center space-y-4">
+        <div className="bg-white rounded-xl border border-[#E5E5E3] p-4 text-center space-y-4">
           {qrUrl ? (
             <>
               <p className="text-xs text-[#555555]">Quét mã VietQR bằng App ngân hàng để bắn tiền chính xác 100%:</p>

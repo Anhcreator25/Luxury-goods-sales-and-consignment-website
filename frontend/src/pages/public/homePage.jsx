@@ -108,48 +108,49 @@ export default function HomePage() {
               <div
                 key={col.num}
                 onClick={() => navigate(`/shop?category_id=${col.catId}`)}
-                className="group relative h-[380px] sm:h-[420px] overflow-hidden cursor-pointer bg-[#141414] transition-all duration-500 ease-out"
+                className="group relative h-[340px] sm:h-[380px] rounded-xl overflow-hidden cursor-pointer bg-[#141414] hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.35)] transition-all duration-500 ease-out"
               >
                 {/* Background Image with gentle zoom on hover */}
                 <img
                   src={col.image}
                   alt={col.title}
-                  className="absolute inset-0 w-full h-full object-cover object-center opacity-75 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700 ease-out"
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-700 ease-out"
                 />
 
                 {/* Soft Vignette / Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10 group-hover:from-black/90 transition-colors duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15 group-hover:from-black/95 transition-colors duration-500" />
 
                 {/* Top Subtle Label */}
-                <div className="absolute top-5 left-5 right-5 flex justify-between items-center text-white/70">
+                <div className="absolute top-5 left-5 right-5 flex justify-between items-center text-white/75">
                   <span className="text-[10px] font-mono tracking-[0.25em] uppercase">
                     {col.num}
                   </span>
-                  <span className="text-[9px] font-mono tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="text-[9px] font-mono tracking-widest uppercase text-[#E6D5B8] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     Aura Vault
                   </span>
                 </div>
 
                 {/* Bottom Content */}
-                <div className="absolute bottom-6 left-5 right-5 text-white">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/60 mb-1.5">
+                <div className="absolute bottom-5 left-5 right-5 text-white">
+                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#E6D5B8]/90 mb-1">
                     {col.subtitle}
                   </p>
-                  <h3 className="text-lg sm:text-xl font-serif tracking-wide text-white mb-3 group-hover:translate-x-0.5 transition-transform duration-300">
+                  <h3 className="text-base sm:text-[17px] font-serif font-normal tracking-wide text-white mb-3 truncate group-hover:translate-x-0.5 transition-transform duration-300">
                     {col.title}
                   </h3>
-                  <div className="pt-2 border-t border-white/20 flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-white/80 group-hover:text-white transition-colors">
+                  <div className="pt-2.5 border-t border-white/20 flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/80 group-hover:text-[#E6D5B8] transition-colors">
                       Khám phá
                     </span>
-                    <span className="text-sm font-mono text-white/80 group-hover:translate-x-1.5 group-hover:text-white transition-all duration-300">
+                    <span className="text-sm font-mono text-white/80 group-hover:translate-x-1.5 group-hover:text-[#E6D5B8] transition-all duration-300">
                       →
                     </span>
                   </div>
                 </div>
 
-                {/* Minimalist Border Hover Effect */}
-                <div className="absolute inset-0 border border-white/10 group-hover:border-white/30 transition-colors duration-500 pointer-events-none" />
+                {/* Minimalist Champagne Border Hover Effect */}
+                <div className="absolute inset-0 rounded-xl border border-white/10 group-hover:border-[#C5A059]/60 transition-colors duration-500 pointer-events-none" />
               </div>
             ))}
           </div>

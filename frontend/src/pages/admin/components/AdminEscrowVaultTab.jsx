@@ -80,10 +80,10 @@ export default function AdminEscrowVaultTab() {
         {/* Pending Card */}
         <div 
           onClick={() => setActiveTab('pending')}
-          className={`p-5 border cursor-pointer transition-all ${
+          className={`p-5 rounded-xl border cursor-pointer transition-all ${
             activeTab === 'pending'
-              ? 'border-[#111111] bg-white ring-1 ring-[#111111]'
-              : 'border-[#E5E5E3] bg-[#FAFAFA] hover:border-[#CCCCCC]'
+              ? 'border-[#111111] bg-white ring-1 ring-[#111111] shadow-[0_2px_12px_rgba(17,17,17,0.04)]'
+              : 'border-[#D4D4D0] bg-[#FAFAFA] hover:border-[#111111]/50'
           }`}
         >
           <div className="flex items-center justify-between mb-2">
@@ -103,10 +103,10 @@ export default function AdminEscrowVaultTab() {
         {/* Completed Card */}
         <div 
           onClick={() => setActiveTab('completed')}
-          className={`p-5 border cursor-pointer transition-all ${
+          className={`p-5 rounded-xl border cursor-pointer transition-all ${
             activeTab === 'completed'
-              ? 'border-[#111111] bg-white ring-1 ring-[#111111]'
-              : 'border-[#E5E5E3] bg-[#FAFAFA] hover:border-[#CCCCCC]'
+              ? 'border-[#111111] bg-white ring-1 ring-[#111111] shadow-[0_2px_12px_rgba(17,17,17,0.04)]'
+              : 'border-[#D4D4D0] bg-[#FAFAFA] hover:border-[#111111]/50'
           }`}
         >
           <div className="flex items-center justify-between mb-2">
@@ -125,7 +125,7 @@ export default function AdminEscrowVaultTab() {
       </div>
 
       {/* Main Table Container */}
-      <div className="bg-white border border-[#E5E5E3]">
+      <div className="bg-white rounded-xl border border-[#D4D4D0] overflow-hidden shadow-[0_2px_12px_rgba(17,17,17,0.04)]">
         {/* Table Filter Tabs */}
         <div className="px-6 py-4 border-b border-[#E5E5E3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="text-xs font-mono uppercase tracking-wider text-[#111111]">
@@ -136,7 +136,7 @@ export default function AdminEscrowVaultTab() {
             <button
               type="button"
               onClick={() => setActiveTab('pending')}
-              className={`text-xs font-mono uppercase tracking-wider px-3 py-1.5 transition-colors border cursor-pointer ${
+              className={`text-xs font-mono uppercase tracking-wider px-3 py-1.5 rounded-lg transition-colors border cursor-pointer ${
                 activeTab === 'pending'
                   ? 'bg-[#111111] text-white border-[#111111]'
                   : 'bg-[#FBFBFA] text-[#666666] border-[#E5E5E3] hover:text-[#111111]'
@@ -147,7 +147,7 @@ export default function AdminEscrowVaultTab() {
             <button
               type="button"
               onClick={() => setActiveTab('completed')}
-              className={`text-xs font-mono uppercase tracking-wider px-3 py-1.5 transition-colors border cursor-pointer ${
+              className={`text-xs font-mono uppercase tracking-wider px-3 py-1.5 rounded-lg transition-colors border cursor-pointer ${
                 activeTab === 'completed'
                   ? 'bg-[#111111] text-white border-[#111111]'
                   : 'bg-[#FBFBFA] text-[#666666] border-[#E5E5E3] hover:text-[#111111]'
@@ -164,12 +164,12 @@ export default function AdminEscrowVaultTab() {
             <thead>
               <tr className="border-b border-[#E5E5E3] bg-[#FBFBFA]">
                 {activeTab === 'pending'
-                  ? ['Mã ĐH', 'Người Bán (Seller)', 'Tiền Đơn Hàng', 'Phí Sàn (5%)', 'Thực Chuyển (95%)', 'STK Nhận Tiền', 'Hành Động'].map(h => (
+                  ? ['Mã ĐH', 'Người Bán ', 'Tiền Đơn Hàng', 'Phí Sàn ', 'Thực Chuyển ', 'STK Nhận Tiền', 'Hành Động'].map(h => (
                       <th key={h} className="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-[#444444]">
                         {h}
                       </th>
                     ))
-                  : ['Mã ĐH', 'Người Bán (Seller)', 'Đã Chuyển (95%)', 'STK Lúc Chuyển', 'Mã GD (Ref)', 'Thời Gian', 'Trạng Thái'].map(h => (
+                  : ['Mã ĐH', 'Người Bán ', 'Đã Chuyển ', 'STK Lúc Chuyển', 'Mã GD (Ref)', 'Thời Gian', 'Trạng Thái'].map(h => (
                       <th key={h} className="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-[#444444]">
                         {h}
                       </th>
@@ -247,19 +247,19 @@ export default function AdminEscrowVaultTab() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedPayout(p)}
-                                className="bg-[#111111] text-white text-xs font-mono uppercase tracking-wider px-3.5 py-2 hover:bg-[#2A2A2A] transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
+                                className="rounded-lg bg-[#111111] text-white text-[11px] font-mono uppercase tracking-wider px-3.5 py-2 hover:bg-[#2A2A2A] transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
                               >
-                                <span>💸</span>
-                                <span>Bắn Tiền</span>
+                                <span>Chuyển tiền</span>
+                                <span className="text-[10px]">→</span>
                               </button>
                             ) : (
                               <button
                                 type="button"
                                 disabled
-                                className="bg-[#F0F0EE] text-[#999999] text-xs font-mono uppercase tracking-wider px-3 py-2 border border-[#E5E5E3] cursor-not-allowed"
+                                className="text-[10px] bg-[#FFF8E6] text-[#856404] px-1.5 py-0.5 border border-[#FFE8A1]"
                                 title="Người bán chưa liên kết STK ngân hàng"
                               >
-                                Chờ STK
+                                Chờ người dùng thêm thông tin
                               </button>
                             )}
                           </td>

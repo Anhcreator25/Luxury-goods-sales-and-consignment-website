@@ -33,7 +33,7 @@ export default function AdminPendingListings({
         </div>
 
         {!loadingListings && (
-          <span className="bg-[#111111] text-white text-[10px] font-mono tracking-widest px-2.5 py-1">
+          <span className="bg-[#111111] text-white text-[10px] font-mono tracking-widest px-2.5 py-1 rounded-md">
             {pending.length} SẢN PHẨM
           </span>
         )}
@@ -44,7 +44,7 @@ export default function AdminPendingListings({
           Đang quét kho tin đăng…
         </div>
       ) : pending.length === 0 ? (
-        <div className="bg-white border border-[#E5E5E3] py-20 text-center">
+        <div className="bg-white rounded-xl border border-[#D4D4D0] py-20 text-center">
           <div className="text-3xl mb-3 text-[#111111]">✓</div>
           <p className="text-sm font-serif font-bold text-[#111111]">Không có tin đăng nào cần thẩm định</p>
           <p className="text-xs text-[#888888] mt-1">Toàn bộ sản phẩm ký gửi đã được xử lý xong.</p>
