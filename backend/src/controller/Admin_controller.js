@@ -43,7 +43,7 @@ export const getRevenueAnalyticsController = async (req, res) => {
         console.error('getRevenueAnalyticsController error:', error);
         return res.status(error.status || 500).json({
             success: false,
-            message: error.message || 'Lỗi server khi lấy dữ liệu phân tích doanh thu.'
+            message: error.status ? error.message : 'Lỗi server khi lấy dữ liệu phân tích doanh thu.'
         });
     }
 };
@@ -66,7 +66,7 @@ export const getAdminOrdersController = async (req, res) => {
         console.error('getAdminOrdersController error:', error);
         return res.status(error.status || 500).json({
             success: false,
-            message: error.message || 'Lỗi server khi lấy danh sách đơn hàng cho admin.'
+            message: error.status ? error.message : 'Lỗi server khi lấy danh sách đơn hàng cho admin.'
         });
     }
 };
@@ -89,7 +89,7 @@ export const getAdminUsersController = async (req, res) => {
         console.error('getAdminUsersController error:', error);
         return res.status(error.status || 500).json({
             success: false,
-            message: error.message || 'Lỗi server khi lấy danh sách người dùng cho admin.'
+            message: error.status ? error.message : 'Lỗi server khi lấy danh sách người dùng cho admin.'
         });
     }
 };

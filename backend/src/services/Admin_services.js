@@ -1,4 +1,5 @@
 import pool from "../config/db.js";
+import { escapeLikePattern, requireEnum, requireString } from "../utils/validators.js";
 
 const PAID_ORDER_CONDITION = "(o.payment_status = 'paid' OR o.order_status IN ('confirmed', 'completed', 'shipping'))";
 
@@ -113,31 +114,35 @@ export const getRevenueAnalyticsService = async ({
     endDate,
     status = 'all'
 } = {}) => {
+    const safeGroupBy = requireEnum(groupBy, ['day', 'month', 'year'], 'groupBy');
+    const safeRange = requireEnum(range, ['7days', '30days', 'year', 'custom'], 'range');
+    const safeStatus = requireEnum(status, ['all', 'paid', 'completed'], 'status');
+
     const connection = await pool.getConnection();
     try {
-        let dateFormat = "%Y-%m-%d";
-        if (groupBy === 'month') {
-            dateFormat = "%Y-%m";
-        } else if (groupBy === 'year') {
-            dateFormat = "%Y";
-        }
+        const dateFormatMap = {
+            day: "%Y-%m-%d",
+            month: "%Y-%m",
+            year: "%Y"
+        };
+        const dateFormat = dateFormatMap[safeGroupBy];
 
-        const params = [];
+        const params = [dateFormat];
         let whereClauses = [];
 
         // 1. Time range filtering (validate YYYY-MM-DD for custom dates)
         const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
-        if (startDate && endDate) {
-            if (!dateRegex.test(startDate) || !dateRegex.test(endDate)) {
+        if (startDate !== undefined && startDate !== '' && endDate !== undefined && endDate !== '') {
+            if (typeof startDate !== 'string' || typeof endDate !== 'string' || !dateRegex.test(startDate) || !dateRegex.test(endDate)) {
                 const err = new Error('Invalid date format. Expected YYYY-MM-DD.');
                 err.status = 400;
                 throw err;
             }
             whereClauses.push("o.created_at >= ? AND o.created_at <= ?");
             params.push(`${startDate} 00:00:00`, `${endDate} 23:59:59`);
-        } else if (range === '30days') {
+        } else if (safeRange === '30days') {
             whereClauses.push("o.created_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)");
-        } else if (range === 'year') {
+        } else if (safeRange === 'year') {
             whereClauses.push("o.created_at >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)");
         } else {
             whereClauses.push("o.created_at >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)");
@@ -145,9 +150,9 @@ export const getRevenueAnalyticsService = async ({
 
         // 2. Status filtering condition for revenue
         let revenueStatusCondition = PAID_ORDER_CONDITION;
-        if (status === 'completed') {
+        if (safeStatus === 'completed') {
             revenueStatusCondition = "o.order_status = 'completed'";
-        } else if (status === 'paid') {
+        } else if (safeStatus === 'paid') {
             revenueStatusCondition = "o.payment_status = 'paid'";
         }
 
@@ -155,7 +160,7 @@ export const getRevenueAnalyticsService = async ({
 
         const query = `
             SELECT 
-                DATE_FORMAT(o.created_at, '${dateFormat}') as date_label,
+                DATE_FORMAT(o.created_at, ?) as date_label,
                 COALESCE(SUM(CASE 
                     WHEN ${revenueStatusCondition} 
                     THEN o.total_amount ELSE 0 
@@ -174,7 +179,7 @@ export const getRevenueAnalyticsService = async ({
                 GROUP BY order_id
             ) ep ON ep.order_id = o.id
             ${whereSql}
-            GROUP BY DATE_FORMAT(o.created_at, '${dateFormat}')
+            GROUP BY date_label
             ORDER BY date_label ASC
         `;
 
@@ -211,25 +216,29 @@ export const getRevenueAnalyticsService = async ({
 
 // Retrieves paginated admin order list with keyword search and status filtering
 export const getAdminOrdersService = async ({ page = 1, limit = 10, status = 'all', search = '' }) => {
+    const safeStatus = requireEnum(status, ['all', 'paid', 'pending', 'cancelled'], 'status');
     const connection = await pool.getConnection();
     try {
         const { page: safePage, limit: safeLimit, offset } = normalizePagination(page, limit, 10);
         const params = [];
         let whereClauses = [];
 
-        if (status === 'paid') {
+        if (safeStatus === 'paid') {
             whereClauses.push(PAID_ORDER_CONDITION);
-        } else if (status === 'pending') {
+        } else if (safeStatus === 'pending') {
             whereClauses.push("((o.payment_status != 'paid' OR o.payment_status IS NULL) AND o.order_status NOT IN ('confirmed', 'completed', 'shipping', 'cancelled'))");
-        } else if (status === 'cancelled') {
+        } else if (safeStatus === 'cancelled') {
             whereClauses.push("o.order_status = 'cancelled'");
         }
 
         // Search by Order ID, Buyer Name, or Email
-        if (search && search.trim() !== '') {
-            whereClauses.push("(CAST(o.id AS CHAR) LIKE ? OR u.name LIKE ? OR u.email LIKE ?)");
-            const searchTerm = `%${search.trim()}%`;
-            params.push(searchTerm, searchTerm, searchTerm);
+        if (search !== undefined && search !== '') {
+            const safeSearch = requireString(search, 'search', { allowEmpty: true, maxLength: 100 });
+            if (safeSearch !== '') {
+                whereClauses.push("(CAST(o.id AS CHAR) LIKE ? OR u.name LIKE ? OR u.email LIKE ?)");
+                const searchTerm = `%${escapeLikePattern(safeSearch)}%`;
+                params.push(searchTerm, searchTerm, searchTerm);
+            }
         }
 
         const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
@@ -296,21 +305,25 @@ export const getAdminOrdersService = async ({ page = 1, limit = 10, status = 'al
 
 // Retrieves paginated platform users with aggregated listing & purchase metrics
 export const getAdminUsersService = async ({ page = 1, limit = 15, search = '', role = 'all' }) => {
+    const safeRole = requireEnum(role, ['all', 'admin', 'user', 'buyer'], 'role');
     const connection = await pool.getConnection();
     try {
         const { page: safePage, limit: safeLimit, offset } = normalizePagination(page, limit, 15);
         const params = [];
         let whereClauses = [];
 
-        if (role && role !== 'all') {
+        if (safeRole !== 'all') {
             whereClauses.push("u.role = ?");
-            params.push(role);
+            params.push(safeRole);
         }
 
-        if (search && search.trim() !== '') {
-            whereClauses.push("(u.name LIKE ? OR u.email LIKE ? OR u.phone LIKE ?)");
-            const searchTerm = `%${search.trim()}%`;
-            params.push(searchTerm, searchTerm, searchTerm);
+        if (search !== undefined && search !== '') {
+            const safeSearch = requireString(search, 'search', { allowEmpty: true, maxLength: 100 });
+            if (safeSearch !== '') {
+                whereClauses.push("(u.name LIKE ? OR u.email LIKE ? OR u.phone LIKE ?)");
+                const searchTerm = `%${escapeLikePattern(safeSearch)}%`;
+                params.push(searchTerm, searchTerm, searchTerm);
+            }
         }
 
         const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
