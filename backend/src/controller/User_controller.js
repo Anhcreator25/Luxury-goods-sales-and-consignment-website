@@ -22,11 +22,11 @@ export const registerController = async(req,res)=>{
             user: data.user
         })
     } catch (error) {
-            res.status(error.status||500).json({
+        const status = error.status || 500;
+        res.status(status).json({
             sucess: false,
-            message: error.message ||' Error server!',
-            error: error.error || null
-            })
+            message: error.status ? error.message : 'Error server!'
+        });
     }
 }
 
@@ -46,16 +46,12 @@ export const loginController = async(req,res)=>{
             user: data.user });
        
    } catch (error) {
-      
-        res.status(error.status||500).json({
+        const status = error.status || 500;
+        res.status(status).json({
             sucess: false,
-            message: error.message ||' Error server!',
-            error: error.error || null
-            })
-    
+            message: error.status ? error.message : 'Error server!'
+        });
    }
-
-   
 }
 
 // Fetch linked bank accounts for authenticated user
