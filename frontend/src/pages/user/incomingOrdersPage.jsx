@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import { orderServices, offerServices } from '../../services'
+import { formatPrice } from '../../utils/formatters'
 
-const formatPrice = (p) => Number(p).toLocaleString('vi-VN') + ' ₫'
 const formatDate = (d) => new Date(d).toLocaleDateString('vi-VN')
 
 const STATUS_MAP = {
