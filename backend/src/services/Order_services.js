@@ -1,15 +1,16 @@
 import pool from "../config/db.js";
+import { requireIntArray, requirePositiveInt, requireString } from "../utils/validators.js";
 
 // Create order from cart
-export const createOrderServices = async (userId, orderData,cartItemId)=> {
+export const createOrderServices = async (userId, orderData, cartItemId) => {
+       const safeUserId = requirePositiveInt(userId, 'userId');
+       const safeCartItemIds = requireIntArray(cartItemId, 'cartItemId');
 
-       if(!cartItemId || !Array.isArray(cartItemId)|| cartItemId.length===0){
-        const error = new Error("please choose at least product in cart to payment");
-        error.status = 400;
-        throw error;
-       }    
-       
-       const { shipping_address , phone_number , payment_method} = orderData;
+       const safeShippingAddress = requireString(orderData?.shipping_address, 'shipping_address', { maxLength: 500 });
+       const safePhoneNumber = requireString(orderData?.phone_number, 'phone_number', { maxLength: 30 });
+       const normalizedMethod = orderData?.payment_method
+           ? requireString(orderData.payment_method, 'payment_method', { maxLength: 50 })
+           : 'BANK_TRANSFER';
 
        const connection = await pool.getConnection();
 
@@ -32,7 +33,7 @@ export const createOrderServices = async (userId, orderData,cartItemId)=> {
                          l.status, l.title 
                   FROM cart_items ci 
                   JOIN listings l ON ci.listing_id = l.id
-                  WHERE ci.user_id =? AND ci.id IN (?)`,[userId, userId, cartItemId]);
+                  WHERE ci.user_id = ? AND ci.id IN (?)`, [safeUserId, safeUserId, safeCartItemIds]);
             
             //Check if the shopping cart contains any items
             if(cartItems.length===0){
@@ -61,12 +62,10 @@ export const createOrderServices = async (userId, orderData,cartItemId)=> {
             const commissionFee = Math.round(totalAmount * COMMISSON_RATE);
             const sellPayout = totalAmount - commissionFee;
             
-            const normalizedMethod = payment_method || 'BANK_TRANSFER';
-            
             const [orderResult] = await connection.query(
                      `INSERT INTO orders (buyer_id, total_amount,commission_Fee,seller_Payout,shipping_address, phone, payment_method, order_status, payment_status)
                       VALUES (?,?,?,?,?,?,?,'pending','pending')`,
-                    [userId,totalAmount,commissionFee,sellPayout,shipping_address,phone_number,normalizedMethod]);
+                    [safeUserId, totalAmount, commissionFee, sellPayout, safeShippingAddress, safePhoneNumber, normalizedMethod]);
             
             const orderId = orderResult.insertId;
 
@@ -93,7 +92,7 @@ export const createOrderServices = async (userId, orderData,cartItemId)=> {
                 );
             }
 
-            await connection.query(`DELETE FROM cart_items WHERE user_id = ? AND id IN (?)`, [userId, cartItemId]);
+            await connection.query(`DELETE FROM cart_items WHERE user_id = ? AND id IN (?)`, [safeUserId, safeCartItemIds]);
 
             await connection.commit();
 
@@ -248,15 +247,16 @@ export const getSellerIncomingOrdersService = async (sellerId) => {
 };
 
 //Update order status upon successful bank transfer payment
-export const updatePaymentSuccessService = async (orderId) => {
+export const updatePaymentSuccessService = async (orderId, requester = null) => {
+    const safeOrderId = requirePositiveInt(orderId, 'orderId');
     const connection = await pool.getConnection();
 
     try {
         await connection.beginTransaction();
 
         const [orders] = await connection.query(
-            `SELECT id, payment_status, order_status FROM orders WHERE id = ? FOR UPDATE`,
-            [orderId]
+            `SELECT id, buyer_id, payment_status, order_status FROM orders WHERE id = ? FOR UPDATE`,
+            [safeOrderId]
         );
 
         if (orders.length === 0) {
@@ -267,6 +267,12 @@ export const updatePaymentSuccessService = async (orderId) => {
 
         const order = orders[0];
 
+        if (requester && requester.role !== 'admin' && Number(order.buyer_id) !== Number(requester.id)) {
+            const error = new Error("You do not have permission to confirm payment for this order.");
+            error.status = 403;
+            throw error;
+        }
+
         if (order.payment_status === 'paid') {
             await connection.commit();
             return { success: true, message: "Order is already paid." };
@@ -276,14 +282,14 @@ export const updatePaymentSuccessService = async (orderId) => {
             `UPDATE orders 
              SET payment_status = 'paid', order_status = 'confirmed' 
              WHERE id = ?`,
-            [orderId]
+            [safeOrderId]
         );
 
         await connection.commit();
 
         return {
             success: true,
-            orderId,
+            orderId: safeOrderId,
             message: "Payment confirmed successfully! Order status updated to 'confirmed'."
         };
 
@@ -297,6 +303,8 @@ export const updatePaymentSuccessService = async (orderId) => {
 
 // Cancel an unpaid order and release product listings back to 'active' status
 export const cancelOrderServices = async (orderId, userId, userRole = 'user') => {
+    const safeOrderId = requirePositiveInt(orderId, 'orderId');
+    const safeUserId = requirePositiveInt(userId, 'userId');
     const connection = await pool.getConnection();
 
     try {
@@ -304,7 +312,7 @@ export const cancelOrderServices = async (orderId, userId, userRole = 'user') =>
 
         const [orders] = await connection.query(
             `SELECT id, buyer_id, payment_status, order_status FROM orders WHERE id = ? FOR UPDATE`,
-            [orderId]
+            [safeOrderId]
         );
 
         if (orders.length === 0) {
@@ -316,7 +324,7 @@ export const cancelOrderServices = async (orderId, userId, userRole = 'user') =>
         const order = orders[0];
 
         // Security check: Only the buyer or an admin can cancel
-        if (userRole !== 'admin' && Number(order.buyer_id) !== Number(userId)) {
+        if (userRole !== 'admin' && Number(order.buyer_id) !== safeUserId) {
             const error = new Error("Bạn không có quyền hủy đơn hàng này.");
             error.status = 403;
             throw error;
@@ -343,13 +351,13 @@ export const cancelOrderServices = async (orderId, userId, userRole = 'user') =>
         // 1. Update order status to 'cancelled'
         await connection.query(
             `UPDATE orders SET order_status = 'cancelled' WHERE id = ?`,
-            [orderId]
+            [safeOrderId]
         );
 
         // 2. Retrieve all listing_ids belonging to this order to restore their active status
         const [items] = await connection.query(
             `SELECT listing_id FROM order_items WHERE order_id = ?`,
-            [orderId]
+            [safeOrderId]
         );
 
         if (items.length > 0) {
@@ -380,6 +388,8 @@ export const cancelOrderServices = async (orderId, userId, userRole = 'user') =>
 
 // Confirm order delivery receipt by buyer and complete the order
 export const confirmOrderReceiptService = async (orderId, userId) => {
+    const safeOrderId = requirePositiveInt(orderId, 'orderId');
+    const safeUserId = requirePositiveInt(userId, 'userId');
     const connection = await pool.getConnection();
 
     try {
@@ -388,7 +398,7 @@ export const confirmOrderReceiptService = async (orderId, userId) => {
         // 1. Check order existence and ownership
         const [orders] = await connection.query(
             `SELECT id, buyer_id, total_amount, payment_status, order_status FROM orders WHERE id = ? FOR UPDATE`,
-            [orderId]
+            [safeOrderId]
         );
 
         if (orders.length === 0) {
@@ -507,6 +517,8 @@ export const getAdminEscrowPayoutsService = async () => {
 
 // Disburse escrow payout and persist banking snapshot
 export const disburseEscrowPayoutService = async (payoutId, adminId, data = {}) => {
+    const safePayoutId = requirePositiveInt(payoutId, 'payoutId');
+    const safeAdminId = requirePositiveInt(adminId, 'adminId');
     const connection = await pool.getConnection();
 
     try {
@@ -518,7 +530,7 @@ export const disburseEscrowPayoutService = async (payoutId, adminId, data = {}) 
              JOIN orders o ON o.id = ep.order_id
              LEFT JOIN user_bank_accounts uba ON uba.user_id = ep.seller_id AND uba.is_default = 1
              WHERE ep.id = ? FOR UPDATE`,
-            [payoutId]
+            [safePayoutId]
         );
 
         if (payouts.length === 0) {
@@ -536,9 +548,9 @@ export const disburseEscrowPayoutService = async (payoutId, adminId, data = {}) 
             throw error;
         }
 
-        const recipientBank = data.recipient_bank || payout.bank_name;
-        const recipientAccount = data.recipient_account || payout.bank_account_number;
-        const recipientName = data.recipient_name || payout.bank_account_holder;
+        const recipientBank = data?.recipient_bank ? requireString(data.recipient_bank, 'recipient_bank', { maxLength: 100 }) : payout.bank_name;
+        const recipientAccount = data?.recipient_account ? requireString(data.recipient_account, 'recipient_account', { maxLength: 50 }) : payout.bank_account_number;
+        const recipientName = data?.recipient_name ? requireString(data.recipient_name, 'recipient_name', { maxLength: 100 }) : payout.bank_account_holder;
 
         // Strict validation: Seller must have linked a valid bank account
         if (!recipientAccount || !recipientBank) {
@@ -552,8 +564,8 @@ export const disburseEscrowPayoutService = async (payoutId, adminId, data = {}) 
             return { success: true, message: "Khoản ký quỹ này đã được giải ngân trước đó." };
         }
 
-        const transactionRef = data.transaction_ref ? data.transaction_ref.trim() : null;
-        const note = data.note ? data.note.trim() : null;
+        const transactionRef = data?.transaction_ref ? requireString(data.transaction_ref, 'transaction_ref', { allowEmpty: true, maxLength: 100 }) : null;
+        const note = data?.note ? requireString(data.note, 'note', { allowEmpty: true, maxLength: 500 }) : null;
 
         await connection.query(
             `UPDATE escrow_payouts 
@@ -566,7 +578,7 @@ export const disburseEscrowPayoutService = async (payoutId, adminId, data = {}) 
                  disbursed_at = NOW(),
                  note = ?
              WHERE id = ?`,
-            [recipientBank, recipientAccount, recipientName, transactionRef, adminId, note, payoutId]
+            [recipientBank, recipientAccount, recipientName, transactionRef, safeAdminId, note, safePayoutId]
         );
 
         await connection.commit();

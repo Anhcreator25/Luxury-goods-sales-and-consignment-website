@@ -1,13 +1,20 @@
 import pool from '../config/db.js';
+import { requireEnum, requirePositiveInt, requireString } from '../utils/validators.js';
 
 
  // Create a new offer
 
 export const createOfferService = async ({ buyerId, listingId, offeredPrice, buyerNote }) => {
+  const safeBuyerId = requirePositiveInt(buyerId, 'buyerId');
+  const safeListingId = requirePositiveInt(listingId, 'listing_id');
+  const safeBuyerNote = (buyerNote !== undefined && buyerNote !== null && buyerNote !== '')
+    ? requireString(buyerNote, 'buyer_note', { allowEmpty: true, maxLength: 500 })
+    : null;
+
   // Validate listing exists and is active
   const [listings] = await pool.query(
     'SELECT id, seller_id, selling_price, status, title FROM listings WHERE id = ?',
-    [listingId]
+    [safeListingId]
   );
 
   if (listings.length === 0) {
@@ -20,12 +27,12 @@ export const createOfferService = async ({ buyerId, listingId, offeredPrice, buy
     throw { status: 400, message: 'Sản phẩm hiện không trong trạng thái mở bán.' };
   }
 
-  if (Number(listing.seller_id) === Number(buyerId)) {
+  if (Number(listing.seller_id) === safeBuyerId) {
     throw { status: 400, message: 'Bạn không thể tự trả giá sản phẩm của chính mình.' };
   }
 
   const numOffered = Number(offeredPrice);
-  if (!numOffered || numOffered <= 0) {
+  if (!Number.isFinite(numOffered) || numOffered <= 0) {
     throw { status: 400, message: 'Vui lòng nhập mức giá đề xuất hợp lệ.' };
   }
 
@@ -37,15 +44,15 @@ export const createOfferService = async ({ buyerId, listingId, offeredPrice, buy
   const [result] = await pool.query(
     `INSERT INTO offers (listing_id, buyer_id, offered_price, buyer_note, status)
      VALUES (?, ?, ?, ?, 'pending')`,
-    [listingId, buyerId, numOffered, buyerNote ? String(buyerNote).trim() : null]
+    [safeListingId, safeBuyerId, numOffered, safeBuyerNote]
   );
 
   return {
     id: result.insertId,
-    listing_id: listingId,
-    buyer_id: buyerId,
+    listing_id: safeListingId,
+    buyer_id: safeBuyerId,
     offered_price: numOffered,
-    buyer_note: buyerNote,
+    buyer_note: safeBuyerNote,
     status: 'pending',
   };
 };
@@ -94,10 +101,10 @@ export const getSentOffersService = async (buyerId) => {
  // Seller responds to an offer (accept / reject)
  
 export const respondOfferService = async ({ offerId, sellerId, action }) => {
-  const normalizedAction = String(action).toLowerCase();
-  if (!['accepted', 'rejected'].includes(normalizedAction)) {
-    throw { status: 400, message: "Hành động chỉ có thể là 'accepted' hoặc 'rejected'." };
-  }
+  const safeOfferId = requirePositiveInt(offerId, 'offerId');
+  const safeSellerId = requirePositiveInt(sellerId, 'sellerId');
+  const safeActionInput = requireString(action, 'action', { maxLength: 20 }).toLowerCase();
+  const normalizedAction = requireEnum(safeActionInput, ['accepted', 'rejected'], 'action');
 
   // Check offer and verify seller ownership
   const query = `
@@ -106,7 +113,7 @@ export const respondOfferService = async ({ offerId, sellerId, action }) => {
     JOIN listings l ON o.listing_id = l.id
     WHERE o.id = ?
   `;
-  const [rows] = await pool.query(query, [offerId]);
+  const [rows] = await pool.query(query, [safeOfferId]);
 
   if (rows.length === 0) {
     throw { status: 404, message: 'Đề xuất giá không tồn tại.' };
@@ -114,7 +121,7 @@ export const respondOfferService = async ({ offerId, sellerId, action }) => {
 
   const offer = rows[0];
 
-  if (Number(offer.seller_id) !== Number(sellerId)) {
+  if (Number(offer.seller_id) !== safeSellerId) {
     throw { status: 403, message: 'Bạn không có quyền phản hồi đề xuất này.' };
   }
 
@@ -122,7 +129,7 @@ export const respondOfferService = async ({ offerId, sellerId, action }) => {
     throw { status: 400, message: `Đề xuất giá đã ở trạng thái ${offer.status}.` };
   }
 
-  await pool.query('UPDATE offers SET status = ? WHERE id = ?', [normalizedAction, offerId]);
+  await pool.query('UPDATE offers SET status = ? WHERE id = ?', [normalizedAction, safeOfferId]);
 
-  return { id: offerId, status: normalizedAction };
+  return { id: safeOfferId, status: normalizedAction };
 };

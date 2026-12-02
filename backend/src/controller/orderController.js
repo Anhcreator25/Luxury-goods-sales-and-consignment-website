@@ -80,7 +80,7 @@ export const getSellerIncomingOrdersController = async (req, res) => {
         });
     }
 };
-export const simulatePaymentSuccessController = async (req, res, next) => {
+export const simulatePaymentSuccessController = async (req, res) => {
     try {
         const { orderId } = req.query; // get orderId in URL 
         
@@ -88,11 +88,13 @@ export const simulatePaymentSuccessController = async (req, res, next) => {
             return res.status(400).json({ success: false, message: "Missing orderId" });
         }
 
-        
-        const result = await updatePaymentSuccessService(orderId);
+        const result = await updatePaymentSuccessService(orderId, req.user);
         return res.status(200).json(result);
     } catch (error) {
-        next(error);
+        return res.status(error.status || 500).json({
+            success: false,
+            message: error.status ? error.message : "Internal server error while processing payment"
+        });
     }
 };
 
