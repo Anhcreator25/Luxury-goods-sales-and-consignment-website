@@ -44,9 +44,9 @@ export const getListingController = async (req, res) => {
         });
     } catch (error) {
         console.error('Error in getListingsController:', error);
-        return res.status(500).json({
+        return res.status(error.status || 500).json({
             success: false,
-            message: error.message || 'Internal server error'
+            message: error.status ? error.message : 'Internal server error'
         });
     }
 };
@@ -73,7 +73,7 @@ export const updateListingController = async (req, res) => {
     try {
         const { id } = req.params;
 
-        const updatedListing = await ListingServices.updateListingServices(id, req.body);
+        const updatedListing = await ListingServices.updateListingServices(id, req.body, req.user);
 
         return res.status(200).json({
             success: true,
@@ -85,7 +85,7 @@ export const updateListingController = async (req, res) => {
 
         return res.status(error?.status || 500).json({
             success: false,
-            message: error?.message || 'Internal Server Error'
+            message: error?.status ? error.message : 'Internal Server Error'
         });
     }
 };
@@ -122,7 +122,7 @@ export const deleteListingController = async (req, res) => {
     try {
         const { id } = req.params;
 
-        const result = await ListingServices.deletelistingServices(id);
+        const result = await ListingServices.deletelistingServices(id, req.user);
 
         return res.status(200).json({
             success: true,
@@ -132,7 +132,7 @@ export const deleteListingController = async (req, res) => {
     } catch (error) {
         return res.status(error?.status || 500).json({
             success: false,
-            message: error?.message || 'Internal Server Error'
+            message: error?.status ? error.message : 'Internal Server Error'
         });
     }
 };
