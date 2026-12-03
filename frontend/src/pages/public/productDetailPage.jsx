@@ -46,7 +46,7 @@ export default function ProductDetailPage() {
     setSuccess('')
 
     if (!token) {
-      setError('Vui lòng đăng nhập để thêm vào giỏ hàng')
+     navigate('/login')
       return
     }
 
@@ -251,15 +251,7 @@ export default function ProductDetailPage() {
                 <span>Thương lượng giá</span>
               </button>
 
-              {!token && (
-                <p className="text-[11px] text-[#888888] font-mono text-center pt-1">
-                  Đã có tài khoản?{' '}
-                  <Link to="/login" className="text-[#111111] underline underline-offset-2 hover:text-black">
-                    Đăng nhập
-                  </Link>{' '}
-                  để hoàn tất giao dịch bảo chứng.
-                </p>
-              )}
+          
             </div>
 
             {/* ── Seller Reputation & Trust Dossier ── */}
