@@ -1,11 +1,15 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import * as authServices from "../../services/authServices.js";
+import { authStorage } from "../../utils/authStorage.js";
+import { validateLoginForm } from "../../utils/authValidation.js";
+import AuthLayout from "../../components/auth/AuthLayout.jsx";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [fieldErrors, setFieldErrors] = useState({ email: "", password: "" });
     const [error, setError] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
     const [loading, setLoading] = useState(false);
@@ -15,14 +19,24 @@ export default function LoginPage() {
         e.preventDefault();
         setError("");
         setSuccessMessage("");
+
+        const { isValid, errors } = validateLoginForm({ email, password });
+        if (!isValid) {
+            setFieldErrors(errors);
+            return;
+        }
+
         setLoading(true);
 
         try {
-            const response = await authServices.loginApi({ email, password });
+            const response = await authServices.loginApi({
+                email: email.trim(),
+                password,
+            });
 
             if (response.token) {
-                localStorage.setItem("token", response.token);
-                localStorage.setItem("user", JSON.stringify(response.user || {}));
+                authStorage.setToken(response.token);
+                authStorage.setUser(response.user || {});
             }
 
             setSuccessMessage("Đăng nhập thành công! Đang chuyển hướng...");
@@ -36,114 +50,107 @@ export default function LoginPage() {
         }
     };
 
+    const getInputClass = (hasError) =>
+        `w-full bg-[#FAFAFA] border ${
+            hasError ? "border-[#D93838]" : "border-[#EAEAE8]"
+        } rounded-sm px-3.5 py-2.5 text-sm text-[#111111] placeholder-[#A0A09E] focus:outline-none focus:border-[#111111] focus:bg-white transition-all duration-300`;
+
     return (
-        <div className="min-h-screen bg-[#FBFBFA] flex flex-col justify-between selection:bg-[#111111] selection:text-white">
-            {/* Top Brand Bar */}
-            <header className="w-full px-8 py-6 border-b border-[#EAEAE8] bg-white flex justify-between items-center">
-                <Link to="/" className="text-xl tracking-[0.25em] font-serif font-bold text-[#111111] uppercase">
-                    Aura Vault
-                </Link>
-                <span className="text-xs tracking-widest text-[#777777] uppercase font-sans">
-                    Authentication Portal
-                </span>
-            </header>
-
-            {/* Main Container */}
-            <main className="flex-grow flex items-center justify-center px-4 py-12">
-                <div className="w-full max-w-[460px] bg-white border border-[#E5E5E3] shadow-[0_20px_50px_rgba(0,0,0,0.04)] p-10 sm:p-12">
-                    {/* Header */}
-                    <div className="mb-10 text-left">
-                        <div className="inline-block px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase font-semibold bg-[#F4F4F2] text-[#444444] mb-3 border border-[#E0E0DE]">
-                            Account Access
-                        </div>
-                        <h1 className="text-2xl sm:text-3xl font-serif text-[#111111] tracking-wide font-normal">
-                            Đăng nhập
-                        </h1>
-                        <p className="text-xs text-[#777777] mt-1.5 leading-relaxed">
-                            Truy cập vào nền tảng giao dịch và ký gửi hàng xa xỉ bảo chứng.
-                        </p>
-                    </div>
-
-                    {/* Success Notification Banner */}
-                    {successMessage && (
-                        <div className="mb-6 p-4 bg-[#F2F8F4] border-l-2 border-[#1E7E34] text-[#155724] text-xs leading-relaxed flex items-center space-x-2">
-                            <span>✓</span>
-                            <span>{successMessage}</span>
-                        </div>
+        <AuthLayout
+         
+            title="Đăng nhập"
+            subtitle="Truy cập vào nền tảng giao dịch và ký gửi hàng xa xỉ bảo chứng."
+            successMessage={successMessage}
+            error={error}
+            footerPrompt="Chưa có tài khoản?"
+            footerLinkText="Đăng ký tài khoản →"
+            footerLinkTo="/register"
+            maxWidthClass="max-w-[400px]"
+        >
+            <form onSubmit={handleLogin} noValidate className="space-y-4">
+                <div>
+                    <label className="block text-[11px] uppercase tracking-[0.15em] font-medium text-[#444444] mb-2 font-mono">
+                        Địa chỉ Email
+                    </label>
+                    <input
+                        type="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => {
+                            setEmail(e.target.value);
+                            if (fieldErrors.email) {
+                                setFieldErrors((prev) => ({ ...prev, email: "" }));
+                            }
+                        }}
+                        placeholder="name@domain.com"
+                        className={getInputClass(Boolean(fieldErrors.email))}
+                    />
+                    {fieldErrors.email && (
+                        <p className="mt-1.5 text-[11px] text-[#9A2222]">{fieldErrors.email}</p>
                     )}
+                </div>
 
-                    {/* Error Notification */}
-                    {error && (
-                        <div className="mb-6 p-4 bg-[#FDF2F2] border-l-2 border-[#D93838] text-[#9A2222] text-xs leading-relaxed">
-                            {error}
-                        </div>
-                    )}
-
-                    {/* Form */}
-                    <form onSubmit={handleLogin} className="space-y-6">
-                        <div>
-                            <label className="block text-xs uppercase tracking-wider font-medium text-[#444444] mb-2 font-mono">
-                                Địa chỉ Email
-                            </label>
-                            <input
-                                type="email"
-                                required
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder="name@domain.com"
-                                className="w-full bg-[#FAFAFA] border border-[#DCDCDA] px-4 py-3.5 text-sm text-[#111111] placeholder-[#A0A09E] focus:outline-none focus:border-[#C5A880] focus:bg-white transition-all duration-150"
-                            />
-                        </div>
-
-                        <div>
-                            <div className="flex justify-between items-center mb-2">
-                                <label className="text-xs uppercase tracking-wider font-medium text-[#444444] font-mono">
-                                    Mật khẩu
-                                </label>
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    className="text-[11px] text-[#777777] hover:text-[#111111] transition-colors font-mono cursor-pointer"
-                                >
-                                    {showPassword ? "Ẩn" : "Hiện"}
-                                </button>
-                            </div>
-                            <input
-                                type={showPassword ? "text" : "password"}
-                                required
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                placeholder="••••••••••••"
-                                className="w-full bg-[#FAFAFA] border border-[#DCDCDA] px-4 py-3.5 text-sm text-[#111111] placeholder-[#A0A09E] focus:outline-none focus:border-[#C5A880] focus:bg-white transition-all duration-150"
-                            />
-                        </div>
-
+                <div>
+                    <label className="block text-[11px] uppercase tracking-[0.15em] font-medium text-[#444444] mb-2 font-mono">
+                        Mật khẩu
+                    </label>
+                    <div className="relative">
+                        <input
+                            type={showPassword ? "text" : "password"}
+                            autoComplete="current-password"
+                            value={password}
+                            onChange={(e) => {
+                                setPassword(e.target.value);
+                                if (fieldErrors.password) {
+                                    setFieldErrors((prev) => ({ ...prev, password: "" }));
+                                }
+                            }}
+                            placeholder="••••••••••••"
+                            className={`${getInputClass(Boolean(fieldErrors.password))} pr-10`}
+                        />
                         <button
-                            type="submit"
-                            disabled={loading || !!successMessage}
-                            className="w-full mt-2 py-4 px-6 bg-[#111111] hover:bg-[#C5A880] hover:text-[#0B0C10] text-white text-xs font-mono font-medium uppercase tracking-[0.2em] transition-all duration-200 cursor-pointer disabled:opacity-50"
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                            className="absolute inset-y-0 right-0 px-3 flex items-center text-[#666666] hover:text-[#111111] transition-colors cursor-pointer"
                         >
-                            {loading ? "Đang xác thực..." : "Tiếp tục đăng nhập"}
+                            {showPassword ? (
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                </svg>
+                            ) : (
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                </svg>
+                            )}
                         </button>
-                    </form>
-
-                    {/* Footer link */}
-                    <div className="mt-10 pt-6 border-t border-[#EAEAE8] flex justify-between items-center text-xs text-[#666666]">
-                        <span>Chưa có tài khoản?</span>
-                        <Link
-                            to="/register"
-                            className="font-medium text-[#111111] hover:underline underline-offset-4 tracking-wide font-sans"
+                    </div>
+                    {fieldErrors.password && (
+                        <p className="mt-1.5 text-[11px] text-[#9A2222]">{fieldErrors.password}</p>
+                    )}
+                    <div className="flex justify-end mt-1.5">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setError("");
+                                setSuccessMessage("Vui lòng liên hệ bộ phận hỗ trợ Aura Vault (support@auravault.vn) để được cấp lại mật khẩu.");
+                            }}
+                            className="text-[11px] text-[#666666] hover:text-[#111111] hover:underline underline-offset-4 transition-colors font-sans cursor-pointer"
                         >
-                            Đăng ký tài khoản →
-                        </Link>
+                            Quên mật khẩu?
+                        </button>
                     </div>
                 </div>
-            </main>
 
-            {/* Bottom Copyright */}
-            <footer className="w-full px-8 py-4 border-t border-[#EAEAE8] text-center text-[11px] text-[#999999] font-mono">
-                AURA VAULT © {new Date().getFullYear()} • ALL RIGHTS RESERVED
-            </footer>
-        </div>
+                <button
+                    type="submit"
+                    disabled={loading || !!successMessage}
+                    className="w-full mt-2 py-3 px-6 bg-[#111111] hover:bg-black text-white text-xs font-mono font-medium uppercase tracking-[0.2em] rounded-sm transition-colors duration-300 cursor-pointer disabled:opacity-50"
+                >
+                    {loading ? "Đang xác thực..." : "Tiếp tục đăng nhập"}
+                </button>
+            </form>
+        </AuthLayout>
     );
 }
