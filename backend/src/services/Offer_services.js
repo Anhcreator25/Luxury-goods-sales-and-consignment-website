@@ -3,7 +3,6 @@ import { requireEnum, requirePositiveInt, requireString } from '../utils/validat
 
 
  // Create a new offer
-
 export const createOfferService = async ({ buyerId, listingId, offeredPrice, buyerNote }) => {
   const safeBuyerId = requirePositiveInt(buyerId, 'buyerId');
   const safeListingId = requirePositiveInt(listingId, 'listing_id');
@@ -57,10 +56,8 @@ export const createOfferService = async ({ buyerId, listingId, offeredPrice, buy
   };
 };
 
-
  // Get offers received by the seller for their listings
- 
-export const getReceivedOffersService = async (sellerId) => {
+ export const getReceivedOffersService = async (sellerId) => {
   const query = `
     SELECT 
       o.id, o.listing_id, o.buyer_id, o.offered_price, o.buyer_note, o.status, o.created_at,
@@ -77,9 +74,7 @@ export const getReceivedOffersService = async (sellerId) => {
   return rows;
 };
 
-
  // Get offers sent by the buyer
-
 export const getSentOffersService = async (buyerId) => {
   const query = `
     SELECT 
@@ -97,9 +92,7 @@ export const getSentOffersService = async (buyerId) => {
   return rows;
 };
 
-
  // Seller responds to an offer (accept / reject)
- 
 export const respondOfferService = async ({ offerId, sellerId, action }) => {
   const safeOfferId = requirePositiveInt(offerId, 'offerId');
   const safeSellerId = requirePositiveInt(sellerId, 'sellerId');

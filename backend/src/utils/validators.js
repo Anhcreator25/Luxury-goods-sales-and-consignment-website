@@ -9,9 +9,7 @@ const createBadRequest = (message) => {
   return err;
 };
 
-/**
- * Ensures value is a non-empty string (unless allowEmpty is true) and within maxLength.
- */
+// Ensures value is a non-empty string (unless allowEmpty is true) and within maxLength.
 export const requireString = (value, fieldName, { allowEmpty = false, maxLength = 500 } = {}) => {
   if (typeof value !== 'string') {
     throw createBadRequest(`Invalid ${fieldName}: expected a string.`);
@@ -26,9 +24,7 @@ export const requireString = (value, fieldName, { allowEmpty = false, maxLength 
   return trimmed;
 };
 
-/**
- * Ensures value is a positive safe integer (accepts number or numeric string).
- */
+ //Ensures value is a positive safe integer (accepts number or numeric string).
 export const requirePositiveInt = (value, fieldName) => {
   if (typeof value === 'number') {
     if (!Number.isSafeInteger(value) || value <= 0) {
@@ -45,9 +41,8 @@ export const requirePositiveInt = (value, fieldName) => {
   throw createBadRequest(`Invalid ${fieldName}: expected a positive integer.`);
 };
 
-/**
- * Ensures value is a non-empty array of positive integers (e.g., for SQL IN (?)).
- */
+
+ //Ensures value is a non-empty array of positive integers (e.g., for SQL IN (?)).
 export const requireIntArray = (arr, fieldName, { maxItems = 100 } = {}) => {
   if (!Array.isArray(arr) || arr.length === 0) {
     throw createBadRequest(`Invalid ${fieldName}: expected a non-empty array.`);
@@ -58,9 +53,7 @@ export const requireIntArray = (arr, fieldName, { maxItems = 100 } = {}) => {
   return arr.map((item, idx) => requirePositiveInt(item, `${fieldName}[${idx}]`));
 };
 
-/**
- * Ensures value is a string belonging to an explicit allowlist.
- */
+ //Ensures value is a string belonging to an explicit allowlist.
 export const requireEnum = (value, allowedValues, fieldName) => {
   if (typeof value !== 'string' || !allowedValues.includes(value)) {
     throw createBadRequest(`Invalid ${fieldName}: must be one of [${allowedValues.join(', ')}].`);
@@ -68,9 +61,7 @@ export const requireEnum = (value, allowedValues, fieldName) => {
   return value;
 };
 
-/**
- * Escapes MySQL LIKE wildcards (%, _, \) so user input is matched literally.
- */
+ //Escapes MySQL LIKE wildcards (%, _, \) so user input is matched literally.
 export const escapeLikePattern = (value) => {
   if (typeof value !== 'string') {
     return '';

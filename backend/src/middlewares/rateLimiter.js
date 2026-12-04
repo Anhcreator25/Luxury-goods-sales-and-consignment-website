@@ -14,7 +14,6 @@ const createLimiter = ({ windowMinutes, max, message, skipSuccessful = false }) 
   });
 };
 
-
 export const loginLimiter = createLimiter({
   windowMinutes: 15,
   max: 5,
@@ -34,7 +33,6 @@ export const createItemsLimiter = createLimiter({
   max: 10,
   message: "You have reached the daily limit of product listings. Please come back tomorrow!",
 });
-
 
 export const cancelItemslimiter = createLimiter({
   windowMinutes: 60,

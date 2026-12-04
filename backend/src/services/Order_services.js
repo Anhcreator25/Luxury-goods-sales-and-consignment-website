@@ -77,7 +77,8 @@ export const createOrderServices = async (userId, orderData, cartItemId) => {
             const transferContent = `DH${orderId}`;
             const qrUrl = `https://img.vietqr.io/image/${bankCode}-${bankAccount}-compact2.png?amount=${Math.round(totalAmount)}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(accountHolder)}`;
 
-            const paymentUrl = `http://localhost:5050/api/orders/payment/simulate-checkout?orderId=${orderId}&amount=${totalAmount}`;
+            const backendUrl = process.env.BACKEND_URL || 'http://localhost:5050';
+            const paymentUrl = `${backendUrl}/api/orders/payment/simulate-checkout?orderId=${orderId}&amount=${totalAmount}`;
 
             // Create order_items details and update listings to 'sold'
             for (const item of cartItems) {
