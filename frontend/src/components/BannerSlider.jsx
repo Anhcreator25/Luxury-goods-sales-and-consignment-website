@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 
-// Dữ liệu 5 banner danh mục chuẩn cho nền tảng Aura Vault
-export const DEFAULT_BANNER_SLIDES = [
+// Default 5 category banner slides for Aura Vault
+const DEFAULT_BANNER_SLIDES = [
   {
     id: 1,
     tag: "Haute Horlogerie 2026",

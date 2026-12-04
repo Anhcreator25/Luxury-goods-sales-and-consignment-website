@@ -3,21 +3,24 @@ import { formatPrice } from '../utils/formatters'
 import { offerServices } from '../services/offerServices'
 import { cartServices } from '../services/cartServices'
 
+// Modal for buyers to send a price offer
 export default function MakeOfferModal({ isOpen, onClose, product, onSuccess }) {
-  if (!isOpen || !product) return null
-
-  const currentPrice = Number(product.selling_price || product.price || 0)
   const [offerPrice, setOfferPrice] = useState('')
   const [note, setNote] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  // Quick discount calculation buttons (-5%, -10%, -15%)
+  if (!isOpen || !product) return null
+
+  const currentPrice = Number(product.selling_price || product.price || 0)
+
+  // Quick discount buttons (-5%, -10%, -15%)
   const handleQuickPercent = (pct) => {
     const discounted = Math.round(currentPrice * (1 - pct / 100))
     setOfferPrice(discounted.toString())
   }
 
+  // Send price offer and refresh cart if accepted
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
@@ -50,8 +53,8 @@ export default function MakeOfferModal({ isOpen, onClose, product, onSuccess }) 
       try {
         await cartServices.addToCart(product.id, 1)
         window.dispatchEvent(new Event('cart-updated'))
-      } catch (cartErr) {
-      
+      } catch {
+        // Ignore if cart sync fails right now
       }
 
       if (onSuccess) onSuccess()

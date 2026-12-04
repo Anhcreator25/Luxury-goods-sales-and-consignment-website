@@ -1,18 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
 import { cartServices } from '../services';
+import { authStorage } from '../utils/authStorage';
 
-/**
- * Custom hook to manage shopping cart state, remote API synchronization,
- * and global 'cart-updated' custom event broadcasting.
- */
+// Manage cart items and sync cart updates
 export function useCart() {
   const [cartItems, setCartItems] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const token = localStorage.getItem('token');
+  const token = authStorage.getToken();
 
-  // Fetch all cart items from backend via cartServices
+  // Get cart items from backend
   const fetchCart = useCallback(async () => {
     if (!token) {
       setCartItems([]);
@@ -40,6 +38,7 @@ export function useCart() {
     return () => window.removeEventListener('cart-updated', handleCartUpdate);
   }, [fetchCart]);
 
+  // Add item to cart and notify listeners
   const addToCart = async (listingId, quantity = 1) => {
     try {
       const res = await cartServices.addToCart(listingId, quantity);
@@ -52,13 +51,14 @@ export function useCart() {
     }
   };
 
+  // Remove item from cart and update state
   const removeFromCart = async (cartItemId) => {
     try {
       await cartServices.removeCartItem(cartItemId);
       setCartItems((prev) => prev.filter((item) => (item.cart_item_id || item.id) !== cartItemId));
       window.dispatchEvent(new Event('cart-updated'));
       return { success: true };
-    } catch (err) {
+    } catch {
       return { success: false, error: 'Không thể xóa sản phẩm khỏi giỏ hàng.' };
     }
   };

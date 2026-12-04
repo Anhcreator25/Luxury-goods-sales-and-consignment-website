@@ -3,7 +3,8 @@ import React, { useState } from "react";
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80";
 
-export default function ProductGallery({ images = [], title, badgeLabel }) {
+// Product image gallery with zoom lightbox
+export default function ProductGallery({ images = [], title }) {
   const [activeImage, setActiveImage] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 

@@ -1,16 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
 import { listingServices } from '../services';
 
-/**
- * Custom hook to fetch luxury product listings with filtering, sorting, and manual refetch.
- * @param {Object} initialParams - Default query parameters (e.g. { status: 'active', limit: 8 })
- */
+// Load product list with filters and manual refresh
 export function useListings(initialParams = { status: 'active' }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch listings from the remote backend with merged filters via listingServices
+  // Fetch product list from API with filters
   const fetchListings = useCallback(async (customParams = {}) => {
     setLoading(true);
     setError('');

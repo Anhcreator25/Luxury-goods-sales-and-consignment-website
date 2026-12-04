@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth, useClickOutside, useCart } from "../hooks";
 
-export default function Navbar({ onSearch, onCategorySelect }) {
+// Main navigation bar for Aura Vault
+export default function Navbar({ onSearch }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isProductMenuOpen, setIsProductMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
@@ -14,11 +15,12 @@ export default function Navbar({ onSearch, onCategorySelect }) {
   const { user, token, logout } = useAuth();
   const { cartCount } = useCart();
 
-  // Đóng dropdown khi click ra ngoài bằng custom hook useClickOutside
+  // Close dropdowns when user clicks outside
   const productDropdownRef = useClickOutside(() => setIsProductMenuOpen(false));
   const userDropdownRef = useClickOutside(() => setIsUserMenuOpen(false));
   const notifDropdownRef = useClickOutside(() => setIsNotifOpen(false));
 
+  // Submit search and scroll to product list
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (onSearch) {
@@ -30,17 +32,7 @@ export default function Navbar({ onSearch, onCategorySelect }) {
     }
   };
 
-  const handleSelectCategory = (catId) => {
-    setIsProductMenuOpen(false);
-    if (onCategorySelect) {
-      onCategorySelect(catId);
-    }
-    const section = document.getElementById("product-section");
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+  // Get first letter of user name or email for avatar
   const getUserInitial = () => {
     if (!user) return "U";
     if (user.name) return user.name.charAt(0).toUpperCase();
@@ -50,9 +42,6 @@ export default function Navbar({ onSearch, onCategorySelect }) {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EAEAE8]">
-      {/* Top micro bar */}
-      
-
       {/* Main Bar */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
         {/* 1. LOGO (AURA VAULT) */}

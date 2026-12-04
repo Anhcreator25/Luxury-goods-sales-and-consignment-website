@@ -81,7 +81,7 @@ export default function ProductDetailPage() {
       await cartServices.addToCart(id, 1)
       window.dispatchEvent(new Event('cart-updated'))
       navigate('/cart')
-    } catch (err) {
+    } catch {
       setError('Không thể xử lý yêu cầu. Vui lòng thử lại.')
       setCartLoading(false)
     }
@@ -131,9 +131,6 @@ export default function ProductDetailPage() {
     ? product.images.map(img => typeof img === 'string' ? img : img.image_url)
     : (product?.primary_image ? [product.primary_image] : (product?.image_url ? [product.image_url] : []))
 
-  const conditionInfo = CONDITION_MAP[product?.condition_grade] || { label: formatConditionGrade(product?.condition_grade) }
-  const badgeLabel = formatConditionGrade(product?.condition_grade) || conditionInfo.label
-
   return (
     <div className="min-h-screen bg-[#FBFBFA] selection:bg-[#111111] selection:text-white">
       <Navbar />
@@ -163,7 +160,6 @@ export default function ProductDetailPage() {
           <ProductGallery
             images={images}
             title={product?.title}
-            badgeLabel={badgeLabel}
           />
 
           {/* ── RIGHT: Acquisition & Provenance Dossier (5 Columns) ── */}

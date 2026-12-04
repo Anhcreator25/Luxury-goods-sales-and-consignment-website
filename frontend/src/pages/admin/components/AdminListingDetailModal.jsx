@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { formatPrice } from '../../../utils/formatters'
+import { formatPrice, formatConditionShort } from '../../../utils/formatters'
 
 // Renders inspection modal with image zoom and authenticity checklist
 export default function AdminListingDetailModal({
@@ -79,11 +79,8 @@ export default function AdminListingDetailModal({
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E3] bg-white sticky top-0 z-10">
           <div className="flex items-center gap-3">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] bg-[#111111] text-white px-2 py-0.5">
-              Inspector Studio
+               Thẩm Định Chi Tiết Sản Phẩm
             </span>
-            <p className="text-xs font-mono uppercase tracking-wider text-[#111111] font-semibold">
-              Thẩm Định Chi Tiết Sản Phẩm
-            </p>
           </div>
           <button
             onClick={() => setSelectedListing(null)}
@@ -186,7 +183,7 @@ export default function AdminListingDetailModal({
                   <div className="text-right">
                     <p className="text-[10px] font-mono uppercase text-[#888888] mb-0.5">Độ Mới Khảo Sát</p>
                     <span className="text-xs font-mono uppercase border border-[#111111] bg-[#FBFBFA] px-2.5 py-1 text-[#111111] font-semibold">
-                      {selectedListing.condition_grade ?? selectedListing.condition ?? '—'}
+                      {formatConditionShort(selectedListing.condition_grade ?? selectedListing.condition ?? '—')}
                     </span>
                   </div>
                 </div>

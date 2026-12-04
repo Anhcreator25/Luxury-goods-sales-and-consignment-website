@@ -20,7 +20,7 @@ export default function AdminUsersTab() {
         setError('')
         const res = await adminServices.getUsers({
           page,
-          limit: pagination.limit,
+          limit: 10,
           role: roleFilter,
           search: search.trim()
         })
@@ -243,7 +243,7 @@ export default function AdminUsersTab() {
                       </td>
 
                       <td className="px-5 py-3.5 font-mono text-xs text-[#888888]">
-                        {formatDate ? formatDate(u.created_at) : (u.created_at?.slice(0, 10) || '—')}
+                        {formatDate(u.created_at)}
                       </td>
                     </tr>
                   )

@@ -6,6 +6,7 @@ import BannerSlider from "../../components/BannerSlider";
 import Footer from "../../components/Footer";
 import { useListings } from "../../hooks";
 
+// Home page showing banner, categories, and featured products
 export default function HomePage() {
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("all");
@@ -20,7 +21,7 @@ export default function HomePage() {
     refetch(params);
   }, [activeCategory, searchKeyword, refetch]);
 
-  // Smooth scroll to catalog section
+  // Scroll smoothly to product list section
   const scrollToProducts = () => {
     const section = document.getElementById("product-section");
     if (section) section.scrollIntoView({ behavior: "smooth" });
@@ -29,12 +30,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#FBFBFA] flex flex-col justify-between selection:bg-[#111111] selection:text-white text-[#111111]">
       {/* 1. Global Navigation Bar */}
-      <Navbar
-        onSearch={(kw) => setSearchKeyword(kw)}
-        onCategorySelect={(catId) => setActiveCategory(catId)}
-        cartCount={2}
-        wishlistCount={1}
-      />
+      <Navbar onSearch={(kw) => setSearchKeyword(kw)} />
 
       {/* 2. Reusable Hero Banner Slider */}
       <BannerSlider

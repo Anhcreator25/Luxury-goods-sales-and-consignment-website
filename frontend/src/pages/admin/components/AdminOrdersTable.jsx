@@ -31,7 +31,7 @@ export default function AdminOrdersTable() {
         setError('')
         const res = await adminServices.getOrders({
           page,
-          limit: pagination.limit,
+          limit: 10,
           status: statusFilter,
           search: search.trim()
         })
@@ -186,7 +186,7 @@ export default function AdminOrdersTable() {
                       </span>
                     </td>
                     <td className="px-5 py-3.5 font-mono text-xs text-[#888888]">
-                      {formatDate ? formatDate(o.created_at) : (o.created_at?.slice(0, 10) || '—')}
+                      {formatDate(o.created_at)}
                     </td>
                   </tr>
                 )

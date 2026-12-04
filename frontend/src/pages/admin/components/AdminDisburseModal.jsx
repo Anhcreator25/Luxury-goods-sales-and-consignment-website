@@ -2,12 +2,12 @@ import React, { useState } from 'react'
 import { formatPrice } from '../../../utils/formatters'
 import { VIETNAMESE_BANKS } from '../../user/components/BankAccountsSection'
 
-// Auto VietQR generator and manual transaction confirmation modal
+// Modal to show VietQR code and confirm seller payout
 export default function AdminDisburseModal({ payout, onClose, onConfirm, submitting }) {
-  if (!payout) return null
-
   const [transactionRef, setTransactionRef] = useState('')
   const [note, setNote] = useState('')
+
+  if (!payout) return null
 
   const bankName = payout.default_bank_name || payout.recipient_bank || 'Vietcombank'
   const accountNumber = payout.default_account_number || payout.recipient_account || ''

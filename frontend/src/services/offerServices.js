@@ -1,22 +1,22 @@
 import axiosClient from './axiosClient';
 
 export const offerServices = {
-  // Gửi đề xuất giá mới (Buyer)
+  // Send a new price offer (Buyer)
   createOffer: (data) => {
     return axiosClient.post('/offers', data);
   },
 
-  // Lấy các đề xuất khách gửi cho người bán (Seller)
+  // Get offers received by seller (Seller)
   getReceivedOffers: () => {
     return axiosClient.get('/offers/received');
   },
 
-  // Lấy các đề xuất người mua đã gửi (Buyer)
+  // Get offers sent by buyer (Buyer)
   getSentOffers: () => {
     return axiosClient.get('/offers/sent');
   },
 
-  // Phản hồi đề xuất (Seller: 'accepted' | 'rejected')
+  // Accept or reject an offer (Seller)
   respondOffer: (offerId, action) => {
     return axiosClient.patch(`/offers/${offerId}/respond`, { action });
   },

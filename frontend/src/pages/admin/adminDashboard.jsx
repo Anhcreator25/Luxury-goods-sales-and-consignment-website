@@ -195,7 +195,7 @@ export default function AdminDashboard() {
         <header className="h-20 bg-white border-b border-[#E5E5E3] px-6 lg:px-10 flex items-center justify-between sticky top-0 z-20">
           <div>
             <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#888888]">
-              Aura Vault Management Suite
+              Hệ Thống Quản Trị Aura Vault
             </p>
             <h1 className="text-lg font-bold font-serif uppercase tracking-tight text-[#111111]">
               {activeTab === 'overview' && 'Bảng Điều Khiển Tổng Quan'}
@@ -208,7 +208,7 @@ export default function AdminDashboard() {
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
               <p className="text-xs font-semibold text-[#111111]">{user?.name || 'Administrator'}</p>
-              <p className="text-[10px] font-mono text-[#888888] uppercase tracking-wider">Super Admin</p>
+              <p className="text-[10px] font-mono text-[#888888] uppercase tracking-wider">Quản Trị Viên</p>
             </div>
             <div className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center font-mono text-xs font-bold shadow-sm">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'A'}

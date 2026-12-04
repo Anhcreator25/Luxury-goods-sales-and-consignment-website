@@ -1,42 +1,28 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { authStorage } from '../utils/authStorage';
 
-/**
- * Custom hook to manage user authentication state, tokens, and authorization.
- * Synchronizes across tabs using browser localStorage events.
- */
+// Manage user login state and sync across tabs
 export function useAuth() {
   const navigate = useNavigate();
 
-  // Initialize user state from localStorage
-  const [user, setUser] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('user') || 'null');
-    } catch {
-      return null;
-    }
-  });
-
-  // Initialize JWT access token
-  const [token, setToken] = useState(() => localStorage.getItem('token') || null);
+  const [user, setUser] = useState(() => authStorage.getUser());
+  const [token, setToken] = useState(() => authStorage.getToken());
 
   useEffect(() => {
+    // Update state when localStorage changes in another tab
     const handleStorageChange = () => {
-      try {
-        setUser(JSON.parse(localStorage.getItem('user') || 'null'));
-      } catch {
-        setUser(null);
-      }
-      setToken(localStorage.getItem('token') || null);
+      setUser(authStorage.getUser());
+      setToken(authStorage.getToken());
     };
 
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
+  // Log out, clear session, and go to login page
   const logout = useCallback(() => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    authStorage.clearSession();
     setUser(null);
     setToken(null);
     navigate('/login');

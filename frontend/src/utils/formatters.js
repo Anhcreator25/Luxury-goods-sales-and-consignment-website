@@ -1,18 +1,10 @@
-/**
- * Định dạng số tiền sang chuẩn tiền tệ Việt Nam (VND)
- * @param {number|string} price 
- * @returns {string} ví dụ: "850.000.000 ₫"
- */
+// Format number as VND currency (e.g. "850.000.000 ₫")
 export const formatPrice = (price) => {
   if (price === null || price === undefined || isNaN(price)) return "0 ₫";
   return Number(price).toLocaleString("vi-VN") + " ₫";
 };
 
-/**
- * Định dạng ngày tháng theo chuẩn Việt Nam
- * @param {string|Date} date 
- * @returns {string} ví dụ: "17/10/2026"
- */
+// Format date to Vietnamese format (e.g. "17/10/2026")
 export const formatDate = (date) => {
   if (!date) return "";
   try {
@@ -22,28 +14,25 @@ export const formatDate = (date) => {
   }
 };
 
-/**
- * Chuẩn hóa nhãn tình trạng hàng hiệu theo tiêu chuẩn quốc tế Chrono24 (4 cấp độ kinh điển)
- * Hỗ trợ nhận diện cả dạng Enum (PRISTINE, LIKE_NEW...) và dạng chuỗi tiếng Anh có sẵn trong DB
- */
+// Format product condition grade to standard label
 export const formatConditionGrade = (grade) => {
   if (!grade) return 'Đã Giám Định';
   const str = String(grade).trim();
   const upper = str.toUpperCase();
 
-  // 1. Chưa qua sử dụng / Mới 100% (Unworn / New)
+  // 1. Unworn / New
   if (upper.includes('BRAND NEW') || upper.includes('PRISTINE') || upper.includes('UNWORN') || upper.includes('100%') || upper.includes('MỚI 100%')) {
     return 'Chưa qua sử dụng (Mới 100%)';
   }
-  // 2. Rất tốt / Như mới (Very Good)
+  // 2. Very Good / Like New
   if (upper.includes('LIKE NEW') || upper.includes('99%') || upper.includes('98%') || upper.includes('NHƯ MỚI')) {
     return 'Rất tốt (Như mới)';
   }
-  // 3. Tốt / Đã qua sử dụng (Good)
+  // 3. Good / Used
   if (upper.includes('EXCELLENT') || upper.includes('VERY GOOD') || upper.includes('GOOD') || upper.includes('97%') || upper.includes('95%') || upper.includes('90%') || upper.includes('XUẤT SẮC') || upper.includes('RẤT TỐT')) {
     return 'Tốt (Đã sử dụng)';
   }
-  // 4. Khá / Dấu vết thời gian (Fair)
+  // 4. Fair / Visible wear
   if (upper.includes('FAIR') || upper.includes('LIGHTLY USED') || upper.includes('USED') || upper.includes('85%') || upper.includes('80%') || upper.includes('70%') || upper.includes('POOR') || upper.includes('KHÁ')) {
     return 'Khá (Dấu vết thời gian)';
   }
@@ -51,9 +40,7 @@ export const formatConditionGrade = (grade) => {
   return str;
 };
 
-/**
- * Định dạng tình trạng ngắn gọn, tinh tế cho thẻ sản phẩm (tránh tràn khung)
- */
+// Format short condition label for product cards
 export const formatConditionShort = (grade) => {
   if (!grade) return 'Đã Thẩm Định';
   const upper = String(grade).trim().toUpperCase();
@@ -84,9 +71,7 @@ export const CONDITION_MAP = {
   FAIR: { label: "Khá (Dấu vết thời gian)", color: "bg-gray-50 text-gray-600 border-gray-200" },
 };
 
-/**
- * Chuẩn hóa tên danh mục sang tiếng Việt
- */
+// Format category name to Vietnamese label
 export const formatCategoryName = (name) => {
   if (!name) return "Tuyển Tập";
   const upper = String(name).trim().toUpperCase();

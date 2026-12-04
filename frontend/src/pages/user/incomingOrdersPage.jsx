@@ -3,9 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import { orderServices, offerServices } from '../../services'
-import { formatPrice } from '../../utils/formatters'
-
-const formatDate = (d) => new Date(d).toLocaleDateString('vi-VN')
+import { formatPrice, formatDate } from '../../utils/formatters'
 
 const STATUS_MAP = {
   pending:    { label: 'Đang Xử Lý',    cls: 'bg-amber-50 text-amber-700 border border-amber-200' },

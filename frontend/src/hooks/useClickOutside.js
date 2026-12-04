@@ -1,10 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * Custom hook tự động đóng dropdown/modal khi click ra ngoài vùng ref
- * @param {Function} handler Hàm callback được gọi khi click bên ngoài (ví dụ: () => setIsOpen(false))
- * @returns {React.RefObject} ref cần gắn vào thẻ bao bọc dropdown
- */
+// Run handler when user clicks outside the ref element
 export function useClickOutside(handler) {
   const domRef = useRef(null);
 

@@ -4,6 +4,7 @@
  */
 
 export const authStorage = {
+  // Get token from localStorage
   getToken: () => {
     try {
       return localStorage.getItem('token') || null;
@@ -12,6 +13,7 @@ export const authStorage = {
     }
   },
 
+  // Save or remove token in localStorage
   setToken: (token) => {
     try {
       if (token) {
@@ -24,6 +26,7 @@ export const authStorage = {
     }
   },
 
+  // Get parsed user object from localStorage
   getUser: () => {
     try {
       const raw = localStorage.getItem('user');
@@ -33,6 +36,7 @@ export const authStorage = {
     }
   },
 
+  // Save or remove user object in localStorage
   setUser: (user) => {
     try {
       if (user) {
@@ -45,6 +49,7 @@ export const authStorage = {
     }
   },
 
+  // Clear login session from localStorage
   clearSession: () => {
     try {
       localStorage.removeItem('token');
@@ -54,6 +59,7 @@ export const authStorage = {
     }
   },
 
+  // Check if user is logged in
   isAuthenticated: () => {
     return Boolean(authStorage.getToken());
   }

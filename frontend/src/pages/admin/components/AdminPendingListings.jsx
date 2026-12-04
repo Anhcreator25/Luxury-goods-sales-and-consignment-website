@@ -1,5 +1,5 @@
 import React from 'react'
-import { formatPrice } from '../../../utils/formatters'
+import { formatPrice, formatConditionShort } from '../../../utils/formatters'
 
 export default function AdminPendingListings({
   pending,
@@ -82,7 +82,7 @@ export default function AdminPendingListings({
 
                   {/* Condition Badge */}
                   <span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs border border-[#EAEAE8] text-[9px] font-mono tracking-widest px-2 py-0.5 text-[#111111] uppercase">
-                    {listing.condition_grade ?? listing.condition ?? 'GOOD'}
+                    {formatConditionShort(listing.condition_grade ?? listing.condition ?? 'GOOD')}
                   </span>
                 </div>
 

@@ -55,7 +55,7 @@ export default function ShopPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Đọc params từ URL
+  // Read query params from URL
   const categoryParam = searchParams.get('category_id');
   const selectedCategory = categoryParam ? Number(categoryParam) : null;
   const currentCategoryObj = CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
@@ -96,7 +96,7 @@ export default function ShopPage() {
     return () => clearTimeout(timer);
   }, [searchInput]);
 
-  // Cập nhật URLSearchParams mỗi khi Applied Filters hoặc Sort, Category, Search thay đổi
+  // Update URL params when filters, sort, category, or search change
   useEffect(() => {
     const nextParams = {};
     if (selectedCategory !== null) nextParams.category_id = selectedCategory;
@@ -110,7 +110,7 @@ export default function ShopPage() {
     setSearchParams(nextParams, { replace: true });
   }, [selectedCategory, minPrice, maxPrice, brandInput, selectedConditions, sortKey, debouncedSearch, setSearchParams]);
 
-  // Fetch products from API khi Category hoặc Debounced Search thay đổi
+  // Fetch products from API when category or search changes
   useEffect(() => {
     let isMounted = true;
     const fetchProducts = async () => {
@@ -139,7 +139,7 @@ export default function ShopPage() {
     };
   }, [selectedCategory, debouncedSearch]);
 
-  // Tối ưu hoá lọc & sắp xếp với useMemo
+  // Filter and sort products with useMemo
   const filteredAndSorted = useMemo(() => {
     const filtered = applyLocalFilters(products, {
       minPrice,

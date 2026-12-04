@@ -130,7 +130,7 @@ export default function MyProductsPage() {
         try { return JSON.parse(localStorage.getItem('user') || '{}') } catch { return {} }
       })()
 
-      // Lấy tất cả sản phẩm của chính tài khoản này (bao gồm cả 'pending', 'active', 'rejected', 'sold')
+      // Get all products of this user (pending, active, rejected, sold)
       const queryParams = { status: 'all', limit: 100 }
       if (currentUser.id) {
         queryParams.seller_id = currentUser.id
