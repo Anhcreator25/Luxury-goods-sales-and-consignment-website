@@ -187,7 +187,7 @@ export const getListingServices = async (queryParams) => {
 
     let baseQuery = `
         SELECT listings.*, brands.name AS brand_name, categories.name AS category_name, listing_images.image_url AS primary_image,
-               users.full_name AS seller_name, users.email AS seller_email
+               users.name AS seller_name, users.email AS seller_email
         FROM listings 
         LEFT JOIN brands ON listings.brand_id = brands.id
         LEFT JOIN categories ON listings.category_id = categories.id
