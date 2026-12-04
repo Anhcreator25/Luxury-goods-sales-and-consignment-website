@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
-import { formatPrice, CONDITION_MAP, formatConditionGrade } from '../../utils/formatters'
+import { formatPrice, formatConditionGrade } from '../../utils/formatters'
 import { listingServices, cartServices } from '../../services'
 import MakeOfferModal from '../../components/MakeOfferModal'
 import SellerReputationCard from '../../components/SellerReputationCard'
@@ -88,7 +88,9 @@ export default function ProductDetailPage() {
   }
 
   if (loading) {
-    return (
+    const badgeLabel = formatConditionGrade(product?.condition_grade)
+
+  return (
       <div className="min-h-screen bg-[#FBFBFA]">
         <Navbar />
         <div className="flex items-center justify-center h-[70vh]">
@@ -104,7 +106,9 @@ export default function ProductDetailPage() {
   }
 
   if (!product) {
-    return (
+    const badgeLabel = formatConditionGrade(product?.condition_grade)
+
+  return (
       <div className="min-h-screen bg-[#FBFBFA]">
         <Navbar />
         <div className="max-w-2xl mx-auto px-6 py-28 text-center">
@@ -130,6 +134,8 @@ export default function ProductDetailPage() {
   const images = Array.isArray(product?.images) && product.images.length > 0
     ? product.images.map(img => typeof img === 'string' ? img : img.image_url)
     : (product?.primary_image ? [product.primary_image] : (product?.image_url ? [product.image_url] : []))
+
+  const badgeLabel = formatConditionGrade(product?.condition_grade)
 
   return (
     <div className="min-h-screen bg-[#FBFBFA] selection:bg-[#111111] selection:text-white">
