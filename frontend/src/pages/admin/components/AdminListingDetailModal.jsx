@@ -82,14 +82,17 @@ export default function AdminListingDetailModal({
               Inspector Studio
             </span>
             <p className="text-xs font-mono uppercase tracking-wider text-[#111111] font-semibold">
-              Thẩm Định Chi Tiết Sản Phẩm #{selectedListing?.id}
+              Thẩm Định Chi Tiết Sản Phẩm
             </p>
           </div>
           <button
             onClick={() => setSelectedListing(null)}
-            className="text-[#888888] hover:text-[#111111] text-lg font-mono p-1 transition-colors"
+            className="text-[#888888] hover:text-[#111111] text-xs font-mono uppercase tracking-wider p-1 transition-colors inline-flex items-center gap-1.5"
           >
-            ✕ Đóng
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Đóng
           </button>
         </div>
 
@@ -168,7 +171,7 @@ export default function AdminListingDetailModal({
                     {selectedListing.title ?? 'Sản phẩm không tên'}
                   </h3>
                   <p className="text-[11px] font-mono text-[#888888] mt-1">
-                    Mã sản phẩm: #{selectedListing.id} · Danh mục: {selectedListing.category_name ?? selectedListing.category ?? '—'}
+                    Danh mục: {selectedListing.category_name ?? selectedListing.category ?? '—'}
                   </p>
                 </div>
 
@@ -253,22 +256,28 @@ export default function AdminListingDetailModal({
                     handleListingAction(selectedListing.id, 'active')
                     setSelectedListing(null)
                   }}
-                  className={`flex-1 py-3 text-xs font-mono uppercase tracking-wider font-semibold transition-all ${
+                  className={`flex-1 py-3 text-xs font-mono uppercase tracking-wider font-semibold transition-all rounded-md inline-flex items-center justify-center gap-1.5 ${
                     allPassed
                       ? 'bg-[#111111] text-white hover:bg-black shadow-md'
                       : 'border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white'
                   }`}
                 >
-                  ✓ Duyệt Mở Bán
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  Duyệt Mở Bán
                 </button>
                 <button
                   onClick={() => {
                     handleListingAction(selectedListing.id, 'rejected')
                     setSelectedListing(null)
                   }}
-                  className="px-5 py-3 text-xs font-mono uppercase tracking-wider border border-[#D93838] text-[#D93838] hover:bg-[#D93838] hover:text-white transition-colors"
+                  className="px-5 py-3 text-xs font-mono uppercase tracking-wider border border-[#D93838] text-[#D93838] hover:bg-[#D93838] hover:text-white transition-colors rounded-md inline-flex items-center justify-center gap-1.5"
                 >
-                  ✕ Từ Chối
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  Từ Chối
                 </button>
               </div>
             </div>
