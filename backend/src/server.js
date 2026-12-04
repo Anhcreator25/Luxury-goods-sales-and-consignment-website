@@ -20,8 +20,15 @@ import adminRoutes from './routes/adminRoutes.js';
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: process.env.FRONTEND_URL || '*',
+    credentials: true
+}));
 app.use(express.json());
+
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+});
 
 app.use('/api/users', userRoutes);
 app.use('/api/listings', listingRoutes);
