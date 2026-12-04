@@ -119,15 +119,21 @@ export default function AdminPendingListings({
                   <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E5E5E3]">
                     <button
                       onClick={() => handleOpenDetail(id)}
-                      className="py-2.5 text-[11px] font-mono uppercase tracking-wider bg-[#111111] text-white hover:bg-black transition-colors"
+                      className="py-2.5 text-[11px] font-mono uppercase tracking-wider bg-[#111111] text-white hover:bg-black transition-colors inline-flex items-center justify-center gap-1.5"
                     >
-                      🔍 Soi Ảnh
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                      </svg>
+                      Soi Ảnh
                     </button>
                     <button
                       onClick={() => handleListingAction(id, 'active')}
-                      className="py-2.5 text-[11px] font-mono uppercase tracking-wider border border-[#111111] text-[#111111] hover:bg-[#F5F5F3] transition-colors"
+                      className="py-2.5 text-[11px] font-mono uppercase tracking-wider border border-[#111111] text-[#111111] hover:bg-[#F5F5F3] transition-colors inline-flex items-center justify-center gap-1.5"
                     >
-                      ✓ Duyệt Nhanh
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      Duyệt Nhanh
                     </button>
                   </div>
                 </div>
