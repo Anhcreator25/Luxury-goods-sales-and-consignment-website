@@ -10,14 +10,12 @@ export const verifyToken = (req, res, next) => {
         }
 
 
-        const jwtSecret = process.env.JWT_SECRET || process.env.JWT_SECRECT;
+        const jwtSecret = process.env.JWT_SECRET;
         jwt.verify(token, jwtSecret, (err, decoded) => {
             if (err) {
-                console.log("Error detail verify", err.message); 
                 return res.status(403).json({
                     success: false,
-                    message: 'Token is invalid and not exist!',
-                    error: err.message
+                    message: 'Token is invalid and not exist!'
                 });
             }
 
@@ -55,8 +53,8 @@ export const optionalAuth = (req, res, next) => {
         const token = authHeader && authHeader.split(' ')[1];
 
         if (token) {
-            const jwtSecret = process.env.JWT_SECRET || process.env.JWT_SECRECT;
-        jwt.verify(token, jwtSecret, (err, decoded) => {
+            const jwtSecret = process.env.JWT_SECRET;
+            jwt.verify(token, jwtSecret, (err, decoded) => {
                 if (!err) {
                     req.user = decoded;
                 }
