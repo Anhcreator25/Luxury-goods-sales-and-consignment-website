@@ -23,7 +23,7 @@ export default function OrderProgressStepper({ status, paymentStatus }) {
   ]
 
   return (
-    <div className="my-4 py-2 bg-[#FAF9F7] border border-[#EFECE6] px-4">
+    <div className="my-4 py-2 bg-[#FAF9F7] border border-[#EFECE6] px-2 sm:px-4">
       <div className="flex items-center justify-between relative">
         {/* Connector line */}
         <div className="absolute left-6 right-6 top-3.5 h-[1.5px] bg-[#E5E5E3] -z-0" />
@@ -40,7 +40,7 @@ export default function OrderProgressStepper({ status, paymentStatus }) {
               {st.done ? '✓' : st.num}
             </div>
             <span
-              className={`text-[10px] font-mono uppercase tracking-wider mt-1.5 whitespace-nowrap ${
+              className={`text-[9px] sm:text-[10px] font-mono uppercase tracking-wider mt-1.5 whitespace-nowrap ${
                 st.done ? 'text-[#111111] font-semibold' : 'text-[#888888]'
               }`}
             >

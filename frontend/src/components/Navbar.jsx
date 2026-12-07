@@ -9,6 +9,7 @@ export default function Navbar({ onSearch }) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [notificationCount] = useState(3);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -43,21 +44,40 @@ export default function Navbar({ onSearch }) {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EAEAE8]">
       {/* Main Bar */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
-        {/* 1. LOGO (AURA VAULT) */}
-        <Link to="/" className="flex items-center space-x-3 group flex-shrink-0">
-          <div className="w-9 h-9 bg-[#111111] text-white flex items-center justify-center font-serif text-sm font-bold tracking-widest transition-transform group-hover:scale-95">
-            AV
-          </div>
-          <div>
-            <span className="text-xl tracking-[0.25em] font-serif font-bold text-[#111111] uppercase block">
-              Aura Vault
-            </span>
-            <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-[#888888] -mt-1 block">
-              High-End Consignment
-            </span>
-          </div>
-        </Link>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        {/* 1. LOGO (AURA VAULT) & MOBILE HAMBURGER */}
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label="Mở menu điều hướng"
+            className="xl:hidden p-2 -ml-2 text-[#111111] hover:bg-[#F5F5F3] rounded-md transition-colors cursor-pointer"
+          >
+            {isMobileMenuOpen ? (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+
+          <Link to="/" className="flex items-center space-x-2.5 sm:space-x-3 group flex-shrink-0">
+            <div className="w-9 h-9 bg-[#111111] text-white flex items-center justify-center font-serif text-sm font-bold tracking-widest transition-transform group-hover:scale-95">
+              AV
+            </div>
+            <div>
+              <span className="text-base sm:text-xl tracking-[0.2em] sm:tracking-[0.25em] font-serif font-bold text-[#111111] uppercase block">
+                Aura Vault
+              </span>
+              <span className="hidden sm:block text-[9px] font-mono tracking-[0.3em] uppercase text-[#888888] -mt-1">
+                High-End Consignment
+              </span>
+            </div>
+          </Link>
+        </div>
 
         {/* 2. MENU: Trang Chủ | Sản Phẩm ▼ | BST Mới | Ký Gửi */}
         <nav className="hidden xl:flex items-center space-x-8 text-xs font-mono uppercase tracking-[0.15em]">
@@ -357,6 +377,64 @@ export default function Navbar({ onSearch }) {
           )}
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {isMobileMenuOpen && (
+        <div className="xl:hidden border-t border-[#EAEAE8] bg-white px-4 py-4 space-y-2 shadow-lg">
+          <Link
+            to="/"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block px-3 py-2.5 text-xs font-mono uppercase tracking-[0.15em] text-[#111111] hover:bg-[#F8F8F7] rounded"
+          >
+            Trang Chủ
+          </Link>
+          <div className="px-3 pt-2 pb-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#999999]">
+            Sản Phẩm
+          </div>
+          <Link
+            to="/shop"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block pl-6 pr-3 py-2 text-xs font-mono uppercase tracking-wider text-[#333333] hover:bg-[#F8F8F7] rounded"
+          >
+            Tất Cả Sản Phẩm
+          </Link>
+          <Link
+            to="/shop?category_id=3"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block pl-6 pr-3 py-2 text-xs font-mono uppercase tracking-wider text-[#333333] hover:bg-[#F8F8F7] rounded"
+          >
+            Đồng Hồ Xa Xỉ
+          </Link>
+          <Link
+            to="/shop?category_id=1"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block pl-6 pr-3 py-2 text-xs font-mono uppercase tracking-wider text-[#333333] hover:bg-[#F8F8F7] rounded"
+          >
+            Túi Xách Thượng Lưu
+          </Link>
+          <Link
+            to="/shop?category_id=2"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block pl-6 pr-3 py-2 text-xs font-mono uppercase tracking-wider text-[#333333] hover:bg-[#F8F8F7] rounded"
+          >
+            Sneaker & Giày Hiệu
+          </Link>
+          <Link
+            to="/shop?sort=newest"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block px-3 py-2.5 text-xs font-mono uppercase tracking-[0.15em] text-[#111111] hover:bg-[#F8F8F7] rounded"
+          >
+            BST Mới
+          </Link>
+          <Link
+            to="/my-products"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block px-3 py-2.5 text-xs font-mono uppercase tracking-[0.15em] text-[#111111] hover:bg-[#F8F8F7] rounded"
+          >
+            Ký Gửi
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

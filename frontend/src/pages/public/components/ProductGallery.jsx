@@ -12,7 +12,7 @@ export default function ProductGallery({ images = [], title }) {
     images.length > 0 ? images[activeImage] || images[0] : FALLBACK_IMAGE;
 
   return (
-    <div className="lg:col-span-6 flex flex-col gap-4 sticky top-24">
+    <div className="lg:col-span-6 flex flex-col gap-4 lg:sticky lg:top-24">
       {/* Main Stage Image */}
       <div
         onClick={() => setIsLightboxOpen(true)}

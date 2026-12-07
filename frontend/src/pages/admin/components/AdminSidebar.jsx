@@ -7,6 +7,8 @@ export default function AdminSidebar({
   pendingCount = 0,
   isCollapsed,
   setIsCollapsed,
+  isMobileOpen = false,
+  setIsMobileOpen,
 }) {
   const navigate = useNavigate()
 
@@ -61,11 +63,20 @@ export default function AdminSidebar({
   }
 
   return (
-    <aside
-      className={`bg-white border-r border-[#E5E5E3] flex flex-col justify-between transition-all duration-300 min-h-screen sticky top-0 z-30 select-none ${
-        isCollapsed ? 'w-20' : 'w-64'
-      }`}
-    >
+    <>
+      {isMobileOpen && (
+        <div
+          onClick={() => setIsMobileOpen && setIsMobileOpen(false)}
+          className="fixed inset-0 bg-black/40 z-40 md:hidden"
+        />
+      )}
+      <aside
+        className={`bg-white border-r border-[#E5E5E3] flex-col justify-between transition-all duration-300 min-h-screen select-none ${
+          isMobileOpen
+            ? 'fixed inset-y-0 left-0 z-50 flex w-64 shadow-xl md:sticky md:top-0 md:z-30'
+            : 'hidden md:flex md:sticky md:top-0 md:z-30'
+        } ${isCollapsed ? 'md:w-20' : 'md:w-64'}`}
+      >
       {/* Brand & Collapse Switch */}
       <div>
         <div className="h-20 border-b border-[#E5E5E3] flex items-center justify-between px-5">
@@ -115,7 +126,10 @@ export default function AdminSidebar({
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id)
+                  if (setIsMobileOpen) setIsMobileOpen(false)
+                }}
                 className={`w-full flex items-center rounded-lg transition-all duration-200 group relative cursor-pointer ${
                   isCollapsed ? 'justify-center p-3' : 'px-3.5 py-3 justify-between'
                 } ${
@@ -192,5 +206,6 @@ export default function AdminSidebar({
         </button>
       </div>
     </aside>
+    </>
   )
 }

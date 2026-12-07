@@ -39,6 +39,7 @@ export default function AdminDashboard() {
   // ── Navigation State ───────────────────────────────────────────────────
   const [activeTab, setActiveTab] = useState('overview')
   const [isCollapsed, setIsCollapsed] = useState(false)
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
 
   // ── Overview KPI Stats ──────────────────────────────────────────────────
   const [stats, setStats] = useState({
@@ -187,22 +188,36 @@ export default function AdminDashboard() {
         pendingCount={activeTab === 'listings' ? pending.length : stats.pendingProducts}
         isCollapsed={isCollapsed}
         setIsCollapsed={setIsCollapsed}
+        isMobileOpen={isMobileSidebarOpen}
+        setIsMobileOpen={setIsMobileSidebarOpen}
       />
 
       {/* 2. Main Administration Area */}
       <main className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* Top Minimalist Header */}
-        <header className="h-20 bg-white border-b border-[#E5E5E3] px-6 lg:px-10 flex items-center justify-between sticky top-0 z-20">
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#888888]">
-              Hệ Thống Quản Trị Aura Vault
-            </p>
-            <h1 className="text-lg font-bold font-serif uppercase tracking-tight text-[#111111]">
-              {activeTab === 'overview' && 'Bảng Điều Khiển Tổng Quan'}
-              {activeTab === 'listings' && 'Thẩm Định Tin Ký Gửi'}
-              {activeTab === 'users' && 'Quản Lý Tài Khoản Khách Hàng'}
-              {activeTab === 'escrow' && 'Sổ Ký Quỹ - Giải Ngân'}
-            </h1>
+        <header className="h-20 bg-white border-b border-[#E5E5E3] px-4 sm:px-6 lg:px-10 flex items-center justify-between sticky top-0 z-20 gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsMobileSidebarOpen(true)}
+              aria-label="Mở menu quản trị"
+              className="md:hidden p-2 -ml-2 text-[#111111] hover:bg-[#F5F5F3] rounded-md transition-colors cursor-pointer shrink-0"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div className="min-w-0">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#888888] truncate">
+                Hệ Thống Quản Trị Aura Vault
+              </p>
+              <h1 className="text-base sm:text-lg font-bold font-serif uppercase tracking-tight text-[#111111] truncate">
+                {activeTab === 'overview' && 'Bảng Điều Khiển Tổng Quan'}
+                {activeTab === 'listings' && 'Thẩm Định Tin Ký Gửi'}
+                {activeTab === 'users' && 'Quản Lý Tài Khoản Khách Hàng'}
+                {activeTab === 'escrow' && 'Sổ Ký Quỹ - Giải Ngân'}
+              </h1>
+            </div>
           </div>
 
           <div className="flex items-center gap-4">
