@@ -15,7 +15,7 @@ export default function ShopSidebar({
   onClearFilters,
 }) {
   return (
-    <aside className="w-full lg:w-[270px] flex-shrink-0 bg-white rounded-xl border border-[#D4D4D0] p-5 sticky top-24 shadow-[0_2px_12px_rgba(17,17,17,0.04)]">
+    <aside className="w-full lg:w-[270px] flex-shrink-0 bg-white rounded-xl border border-[#D4D4D0] p-5 lg:sticky lg:top-24 shadow-[0_2px_12px_rgba(17,17,17,0.04)]">
       {/* Header sidebar */}
       <div className="flex items-center justify-between pb-3.5 border-b border-[#E5E5E2] mb-4">
         <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#111111] font-bold">
