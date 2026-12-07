@@ -170,7 +170,8 @@ export const getOrderByRoleServices = async (user) => {
                    l.id AS listing_id,
                    l.title AS product_title,
                    l.title AS title,
-                   l.seller_id AS seller_id
+                   l.seller_id AS seller_id,
+                   (SELECT image_url FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS primary_image
                 FROM order_items oi 
                 JOIN listings l ON oi.listing_id = l.id
                 WHERE oi.order_id = ?`, 
