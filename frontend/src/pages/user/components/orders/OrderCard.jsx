@@ -90,17 +90,34 @@ export default function OrderCard({
 
       {/* Purchased items list */}
       <div className="space-y-3 mb-6">
-        {(order.items || order.order_items || []).map((item, idx) => (
-          <div key={idx} className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 bg-[#F9F9F8] border border-[#E8E8E6] flex items-center justify-center flex-shrink-0">
-                <span className="text-[10px] font-mono text-[#888888]">×{item.quantity || 1}</span>
+        {(order.items || order.order_items || []).map((item, idx) => {
+          const imgSrc = item.primary_image || item.image_url || item.image || null
+          return (
+            <div key={idx} className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-14 h-14 bg-[#F9F9F8] border border-[#E8E8E6] rounded-md overflow-hidden flex items-center justify-center flex-shrink-0">
+                  {imgSrc ? (
+                    <img
+                      src={imgSrc}
+                      alt={item.title || item.product_title || item.name || 'Sản phẩm'}
+                      className="w-full h-full object-contain p-1"
+                      onError={(e) => {
+                        e.target.style.display = 'none'
+                      }}
+                    />
+                  ) : (
+                    <span className="text-[10px] font-mono text-[#888888]">×{item.quantity || 1}</span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-[#111111] truncate">{item.title || item.product_title || item.name || 'Sản phẩm'}</p>
+                  <p className="text-[11px] font-mono text-[#888888] mt-0.5">Số lượng: {item.quantity || 1}</p>
+                </div>
               </div>
-              <span className="text-sm font-medium text-[#111111]">{item.title || item.product_title || item.name || 'Sản phẩm'}</span>
+              <span className="text-sm text-[#333333] font-mono whitespace-nowrap">{formatPrice(item.price || item.unit_price || 0)}</span>
             </div>
-            <span className="text-sm text-[#333333] font-mono whitespace-nowrap">{formatPrice(item.price || item.unit_price || 0)}</span>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <div className="border-t border-[#E8E8E6] my-6" />
