@@ -45,9 +45,17 @@ export default function ProfilePage() {
 
   const fetchStats = async () => {
     try {
+      const currentUser = (() => {
+        try { return JSON.parse(localStorage.getItem('user') || '{}') } catch { return {} }
+      })()
+      const listingParams = { status: 'all', limit: 100 }
+      if (currentUser.id) {
+        listingParams.seller_id = currentUser.id
+      }
+
       const [ordersRes, productsRes] = await Promise.allSettled([
         orderServices.getOrders(),
-        listingServices.getListings(),
+        listingServices.getListings(listingParams),
       ])
       if (ordersRes.status === 'fulfilled') {
         const d = ordersRes.value.data
@@ -55,7 +63,11 @@ export default function ProfilePage() {
       }
       if (productsRes.status === 'fulfilled') {
         const d = productsRes.value.data
-        setProductCount(Array.isArray(d) ? d.length : (d?.listings?.length || d?.data?.length || 0))
+        const list = Array.isArray(d) ? d : (d?.listings || d?.data || [])
+        const myItems = Array.isArray(list)
+          ? list.filter(item => !currentUser.id || Number(item.seller_id) === Number(currentUser.id))
+          : []
+        setProductCount(myItems.length)
       }
     } catch { /* ignore */ }
   }
