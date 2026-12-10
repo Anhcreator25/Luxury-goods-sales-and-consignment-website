@@ -380,7 +380,7 @@ export const getListingByIdServices = async(id, requester = null) => {
 // Update product (when user edit product => update status -> pending to admin check)
 export const updateListingServices = async (id, data, requester = null) => {
     const safeId = requirePositiveInt(id, 'listing id');
-    const { title, condition_grade, original_price, selling_price, images, description, brand, brand_id } = data || {};
+    const { title, condition_grade, original_price, selling_price, images, description, brand, brand_id, category_id } = data || {};
     
     const [existing] = await pool.query('SELECT * FROM listings WHERE id = ?', [safeId]);
     
@@ -431,16 +431,21 @@ export const updateListingServices = async (id, data, requester = null) => {
     if (brand !== undefined || brand_id !== undefined) {
         updatedBrandId = await findOrCreateBrand(brand, brand_id !== undefined ? brand_id : currentListing.brand_id);
     }
+
+    const updatedCategoryId = category_id !== undefined
+        ? requirePositiveInt(category_id, 'category_id')
+        : currentListing.category_id;
     
     const query = `
         UPDATE listings 
-        SET title = ?, brand_id = ?, condition_grade = ?, original_price = ?, selling_price = ?, description = ?, status = 'pending' 
+        SET title = ?, brand_id = ?, category_id = ?, condition_grade = ?, original_price = ?, selling_price = ?, description = ?, status = 'pending' 
         WHERE id = ?
     `;
     
     await pool.query(query, [
         updatedTitle,
         updatedBrandId,
+        updatedCategoryId,
         updatedCondition, 
         updatedOriginalPrice, 
         updatedSellingPrice, 
